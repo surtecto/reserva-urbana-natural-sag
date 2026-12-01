@@ -15,7 +15,7 @@
 <p>Doscientos años de miradas: mensuras, fotos de campo, vuelos de dron, planos y carteles. No se publican los registros donde aparecen estudiantes.</p></div></header>
 <section style="padding-top:0"><div class="wrap"><h2 class="t rev">Desde el aire</h2><div class="vids" id="vids"></div></div></section>
 <div class="wrap" id="series"></div>
-<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="aves.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
 <script>
 $("#vids").innerHTML=VIDEOS.map(v=>`<div class="card rev"><video controls preload="none" poster="video/${v.id}.jpg" src="video/${v.id}.mp4" muted playsinline></video><p><b>${v.t}</b><br><span>${v.f}</span></p></div>`).join("");
 const S=[["Cartografía histórica","La cañada dibujada antes de ser fotografiada.",/^(18|1984|2012|2024-rectif)/],

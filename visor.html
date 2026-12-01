@@ -16,7 +16,7 @@ iframe{width:100%;height:82vh;border:1px solid var(--linea);border-radius:14px;b
 @media (max-width:980px){.vis{grid-template-columns:1fr}.vis aside{position:static}}
 </style></head><body>
 <section><div class="wrap vis"><aside id="info"></aside><div id="cuerpo"></div></div></section>
-<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="assets/site.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="aves.js"></script><script src="assets/site.js"></script>
 <script>
 const id=new URLSearchParams(location.search).get("d"), d=DOCUMENTOS.find(x=>x.id===id)||DOCUMENTOS[0], t=TEMAS_DOC.find(x=>x.id===d.tema), pdf=`docs/${d.id}.pdf`;
 document.title=d.t+" · Las Dos Cañadas";

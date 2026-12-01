@@ -17,6 +17,10 @@
 .fte{font-size:.82rem;color:var(--tenue);margin-top:12px}
 .fte a{color:var(--agua)}
 .lienzo{position:relative;height:340px}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px;margin-top:18px}
+.avgrid .spcard .im{height:118px}.avgrid .spcard .tx{padding:10px 12px}.avgrid .spcard h4{font-size:.98rem;line-height:1.2}.avgrid .spcard i{font-size:.78rem}
+.famtile{border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.famtile b{font-family:var(--disp);font-size:1.25rem;color:var(--c);line-height:1.1}.famtile span{font-size:.8rem;color:var(--tenue);margin-top:4px}.famtile em{font-style:normal;font-size:2rem;font-family:var(--disp);color:var(--c);opacity:.9}
 .aviso{border-left:3px solid var(--sol);padding:6px 0 6px 14px;font-size:.9rem;color:var(--tenue);margin:14px 0}
 .topo text{font-family:var(--ui);fill:var(--crema)}
 .mapaimg{border-radius:14px;cursor:zoom-in;border:1px solid var(--linea)}
@@ -38,9 +42,9 @@
 @media (max-width:900px){.tema{grid-template-columns:1fr}}
 </style></head><body>
 <header class="cab"><div class="wrap"><div class="kick">Datos de la Reserva</div><h1>El sitio, <em>medido</em></h1>
-<p>Clima, suelo, agua, subsuelo, flora, fauna y territorio, con información científica y oficial y su fuente. Lo que viene de los documentos del archivo está indicado como tal.</p></div></header>
+<p>Clima, suelo, agua, subsuelo, flora, aves, otra fauna y territorio, con información científica y oficial y su fuente. Lo que viene de los documentos del archivo está indicado como tal.</p></div></header>
 <div class="wrap">
-<nav class="idx"><a class="btn s" href="#clima">Clima</a><a class="btn s" href="#suelo">Suelo</a><a class="btn s" href="#agua">Agua y cuenca</a><a class="btn s" href="#subsuelo">Subsuelo</a><a class="btn s" href="#flora">Flora</a><a class="btn s" href="#listado">Listado UNLu</a><a class="btn s" href="#fauna">Fauna</a><a class="btn s" href="#territorio">Territorio</a><a class="btn s" href="#obras">Obras</a></nav>
+<nav class="idx"><a class="btn s" href="#clima">Clima</a><a class="btn s" href="#suelo">Suelo</a><a class="btn s" href="#agua">Agua y cuenca</a><a class="btn s" href="#subsuelo">Subsuelo</a><a class="btn s" href="#flora">Flora</a><a class="btn s" href="#listado">Listado UNLu</a><a class="btn s" href="#fauna">Aves</a><a class="btn s" href="#otrafauna">Otra fauna</a><a class="btn s" href="#territorio">Territorio</a><a class="btn s" href="#obras">Obras</a></nav>
 
 <article class="tema rev" id="clima"><div><div class="kick">Clima</div><div class="num">Cfa <small>templado húmedo</small></div><h2>Sin estación seca</h2>
 <p>La Pampa Ondulada tiene clima <b>Cfa</b> en la clasificación de Köppen: mesotermal y sin estación seca. El estudio del SEGEMAR sobre sus suelos da para el sector nororiental una precipitación media de alrededor de 1.200 mm, 1.009 mm como promedio de tres estaciones de la cuenca Matanza-Riachuelo, y un <b>excedente hídrico de unos 200 mm por año</b>.</p>
@@ -87,8 +91,20 @@
 <div class="tabla"><table><thead><tr><th data-k="s">Nombre científico</th><th data-k="n">Nombre vulgar</th><th data-k="f">Familia</th><th data-k="o">Origen</th><th>Recorridos</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="fte">Los nombres y el origen son los que consigna el informe. Algunas entradas quedaron a nivel de género o de familia («Gramínea 2», «Compuesta 1») y no pueden compararse entre recorridos. Imágenes y descripciones: Wikipedia.</p></section>
 
-<article class="tema rev" id="fauna"><div><div class="kick">Fauna</div><div class="num">Sin inventario</div><h2>Lo que se espera encontrar</h2>
-<p>No hay relevamiento de fauna en el terreno. El Plan de Manejo lista especies esperables a partir de fuentes secundarias: aves de laguna, de pastizal y de talar, anfibios, reptiles y mamíferos de humedal. Es la principal deuda de información del sitio.</p>
+<article class="tema rev" id="fauna"><div><div class="kick">Fauna · aves</div><div class="num"><span id="n_av">0</span> <small>especies de aves</small></div><h2>Lo que vuela sobre la cañada</h2>
+<p>Un grupo de observadores, en una salida con <b>Aves Argentinas</b> a lo largo del arroyo de Giles, armó el listado de aves de la zona de San Andrés de Giles. Es el primer inventario de fauna con registro propio del lugar: hasta ahora el Plan de Manejo solo tenía especies «esperables».</p>
+<div class="kpi" id="kpi_av"></div>
+<ul class="hechos" style="--c:#39c6d6"><li>Cerca de un tercio son aves acuáticas y de humedal: garzas, patos, gallaretas, chajá, cigüeñas. Dependen del cauce y del bajo inundable que la Reserva protege.</li><li>Las de pastizal (colorada, inambú, pecho colorado, misto, verdón, cachirla) son las más sensibles a la urbanización del borde.</li><li>Solo dos son introducidas: la paloma doméstica y el gorrión.</li><li>La <b>paloma antártica</b> es un registro excepcional para la zona: conviene documentarlo con foto y fecha.</li></ul>
+<div class="aviso">El documento no tiene fecha ni autores. Usa la nomenclatura de la guía «Aves Pampeanas»: algunos nombres científicos y órdenes cambiaron desde entonces. Aquí se corrigieron errores de tipeo y se agruparon bien las familias, sin cambiar las especies.</div>
+<div class="fte">Fuente: <a href="visor.html?d=listado-aves-san-andres-de-giles">«Listado de aves de la zona de San Andrés de Giles», salida con Aves Argentinas</a>. Registros complementarios del arroyo en <a href="https://www.ecoregistros.org/sheet/Vanellus-chilensis&idlugar=1999" target="_blank" rel="noopener">EcoRegistros</a>.</div></div>
+<div><div class="lienzo" style="height:330px"><canvas id="c_av_fam"></canvas></div><div class="grid g2" style="margin-top:16px"><div class="lienzo" style="height:240px"><canvas id="c_av_amb"></canvas></div><div class="lienzo" style="height:240px"><canvas id="c_av_ord"></canvas></div></div></div></article>
+
+<section id="aves" style="scroll-margin-top:120px"><h2 class="t rev">Las aves, una por una</h2><p class="sub rev">Tocá una tarjeta para ver la foto y la descripción. Las fotos vienen de Wikipedia; algunas especies no tienen.</p>
+<div class="filtro" id="fav"><input id="qa" type="search" placeholder="Buscar ave, familia o grupo…" aria-label="Buscar ave"><button class="btn on" data-a="">Todas</button><button class="btn s" data-a="acuática">Acuáticas y de humedal</button><button class="btn s" data-a="terrestre">Terrestres</button><span id="cuenta_av" class="fte" style="margin:0"></span></div>
+<div id="grupos_av" class="avgrid"></div></section>
+
+<article class="tema rev" id="otrafauna"><div><div class="kick">Otra fauna</div><div class="num">Sin inventario</div><h2>Anfibios, reptiles y mamíferos</h2>
+<p>Para el resto de la fauna sigue sin haber relevamiento de campo. El Plan de Manejo lista especies esperables a partir de fuentes secundarias. El espartillero enano, un ave de pastizal húmedo que el plan menciona, no aparece en el listado de aves: sería un buen objetivo para la próxima salida.</p>
 <div class="fte">Fuente: Plan de Manejo, cap. III (3.7). <a href="plan.html#cap2">Leer el capítulo</a>.</div></div>
 <div class="grid g3" id="fau"></div></article>
 
@@ -105,7 +121,7 @@
 <div class="mosaico" id="mosaico"></div></article>
 </div>
 <script src="assets/vendor/chart.umd.js"></script>
-<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="assets/site.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="aves.js"></script><script src="assets/site.js"></script>
 <script>
 Chart.defaults.color="#c9dad3"; Chart.defaults.font.family="Inter"; Chart.defaults.borderColor="rgba(246,241,223,.12)";
 const L="#c8f04a",A="#39c6d6",S="#ff8a3c",V="#b07cff",P="#e9c46a";
@@ -134,7 +150,28 @@ $("#q").oninput=tabla;
 $(".filtro").onclick=e=>{const b=e.target.closest("[data-o]"); if(!b)return; fo=b.dataset.o; $$(".filtro .btn").forEach(x=>{x.classList.toggle("on",x===b);x.classList.toggle("s",x!==b)}); tabla();};
 $(".tabla thead").onclick=e=>{const th=e.target.closest("[data-k]"); if(!th)return; asc=orden===th.dataset.k?-asc:1; orden=th.dataset.k; tabla();};
 tabla();
-$("#fau").innerHTML=ESPECIES.filter(e=>e.o==="fauna").map(e=>`<article class="card spcard" data-sp="${e.s}"><div class="im" style="height:120px"></div><div class="tx"><h4>${e.n}</h4><i>${e.s}</i></div></article>`).join(""); $$("#fau .spcard").forEach(pintarEspecie);
+// aves
+const nAc=AVES.filter(a=>a.a==="acuática").length, famA={}; AVES.forEach(a=>famA[a.f]=(famA[a.f]||0)+1); const famAO=Object.entries(famA).sort((x,y)=>y[1]-x[1]);
+const ordA={}; AVES.forEach(a=>ordA[a.o]=(ordA[a.o]||0)+1); const ordO=Object.entries(ordA).filter(o=>o[1]>=3).sort((x,y)=>y[1]-x[1]);
+const ORD_ES={Passeriformes:"Pájaros (Passeriformes)",Ciconiiformes:"Garzas y cigüeñas",Anseriformes:"Patos y chajá",Falconiformes:"Rapaces diurnas",Charadriiformes:"Playeros y teros",Gruiformes:"Gallaretas y carau",Columbiformes:"Palomas",Strigiformes:"Lechuzas",Apodiformes:"Picaflores",Piciformes:"Carpinteros"};
+const FAM_ES={Tinamidae:"Inambúes",Phalacrocoracidae:"Biguás",Ardeidae:"Garzas",Ciconiidae:"Cigüeñas",Threskiornithidae:"Cuervillos y espátulas",Phoenicopteridae:"Flamencos",Anhimidae:"Chajás",Anatidae:"Patos, cisnes y sirirís",Accipitridae:"Gavilanes y milanos",Falconidae:"Halcones y caranchos",Aramidae:"Carau",Rallidae:"Gallinetas y gallaretas",Jacanidae:"Jacanas",Recurvirostridae:"Teros reales",Charadriidae:"Chorlos y teros",Scolopacidae:"Playeros",Chionidae:"Palomas antárticas",Laridae:"Gaviotas",Columbidae:"Palomas y torcazas",Psittacidae:"Loros",Cuculidae:"Cuclillos y pirinchos",Tytonidae:"Lechuzas de campanario",Strigidae:"Lechuzas y búhos",Caprimulgidae:"Atajacaminos",Trochilidae:"Picaflores",Alcedinidae:"Martines pescadores",Picidae:"Carpinteros",Dendrocolaptidae:"Trepadores",Furnariidae:"Horneros y afines",Tyrannidae:"Benteveos, monjitas y afines",Hirundinidae:"Golondrinas",Troglodytidae:"Ratonas",Motacillidae:"Cachirlas",Mimidae:"Calandrias",Turdidae:"Zorzales",Thraupidae:"Celestinos y fruteros",Emberizidae:"Chingolos, cardenales y semilleros",Fringillidae:"Cabecitas negras",Icteridae:"Tordos y pechos colorados",Passeridae:"Gorriones"};
+$("#n_av").dataset.cuenta=AVES.length; $("#n_av").classList.add("rev");
+$("#kpi_av").innerHTML=[[famAO.length,"familias"],[Object.keys(ordA).length,"órdenes"],[nAc,"acuáticas y de humedal"],[AVES.length-nAc,"terrestres"],[AVES.filter(a=>a.i).length,"introducidas"]].map(k=>`<div class="card"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+Object.assign(defs,{
+ c_av_fam:{type:"bar",data:{labels:famAO.slice(0,12).map(f=>FAM_ES[f[0]]||f[0]),datasets:[{data:famAO.slice(0,12).map(f=>f[1]),backgroundColor:famAO.slice(0,12).map(f=>AVES.find(a=>a.f===f[0]).a==="acuática"?A:L),borderRadius:6}]},options:{indexAxis:"y",plugins:{legend:{display:false},title:{display:true,text:"Las doce familias con más especies (celeste: acuáticas)"}},animation:{duration:1600}}},
+ c_av_amb:{type:"doughnut",data:{labels:["Acuáticas y de humedal","Terrestres"],datasets:[{data:[nAc,AVES.length-nAc],backgroundColor:[A,L],borderColor:"#081c1a",borderWidth:3}]},options:{cutout:"55%",plugins:{title:{display:true,text:"Ambiente"}},animation:{duration:1800}}},
+ c_av_ord:{type:"bar",data:{labels:ordO.map(o=>(ORD_ES[o[0]]||o[0])),datasets:[{data:ordO.map(o=>o[1]),backgroundColor:ordO.map((o,i)=>[L,A,S,V,P][i%5]),borderRadius:5}]},options:{indexAxis:"y",plugins:{legend:{display:false},title:{display:true,text:"Órdenes con 3 o más especies"}},scales:{y:{ticks:{font:{size:10}}}},animation:{duration:1600}}}
+});
+["c_av_fam","c_av_amb","c_av_ord"].forEach(k=>ob.observe($("#"+k)));
+let fa="";
+function aves(){ const q=$("#qa").value.toLowerCase(), v=AVES.filter(a=>(!fa||a.a===fa)&&(!q||(a.n+" "+a.s+" "+a.w+" "+a.f+" "+(FAM_ES[a.f]||"")).toLowerCase().includes(q)));
+  $("#cuenta_av").textContent=v.length+" de "+AVES.length; const g={}; v.forEach(a=>(g[a.f]=g[a.f]||[]).push(a));
+  $("#grupos_av").innerHTML=Object.entries(g).map(([f,l])=>`<div class="famtile" style="--c:${l[0].a==="acuática"?"var(--agua)":"var(--lima)"}"><em>${l.length}</em><b>${FAM_ES[f]||f}</b><span>${f} · ${l[0].o}</span></div>`+l.map(a=>`<article class="card spcard" data-sp="${a.w}"><div class="im"></div><div class="tx"><h4>${a.n}${a.i?' <span class="chip o-exótica">introducida</span>':""}${a.r?' <span class="chip o-exótica">excepcional</span>':""}</h4><i>${a.s}</i></div></article>`).join("")).join("");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pintarEspecie(e.target);io.unobserve(e.target);}}),{rootMargin:"200px"}); $$("#grupos_av .spcard").forEach(c=>io.observe(c)); }
+$("#qa").oninput=aves;
+$("#fav").onclick=e=>{const b=e.target.closest("[data-a]"); if(!b)return; fa=b.dataset.a; $$("#fav .btn").forEach(x=>{x.classList.toggle("on",x===b);x.classList.toggle("s",x!==b)}); aves();};
+aves();
+$("#fau").innerHTML=ESPECIES.filter(e=>e.o==="fauna"&&!AVES.some(a=>a.s===e.s||a.w===e.s)).map(e=>`<article class="card spcard" data-sp="${e.s}"><div class="im" style="height:120px"></div><div class="tx"><h4>${e.n}</h4><i>${e.s}</i></div></article>`).join(""); $$("#fau .spcard").forEach(pintarEspecie);
 const m=[["Senderos de hormigón",3.325,L],["Puente mirador",2.025,A],["Mojones y carteles",1.766,S],["Sendero de madera",1.555,P],["Puestos de mirador",1.278,V]], cel=i=>`<span style="background:${m[i][2]};flex:${m[i][1]}">${m[i][0]}<b>$ ${m[i][1].toLocaleString("es-AR")} M</b></span>`;
 $("#mosaico").innerHTML=`<div style="flex:${m[0][1]}">${cel(0)}</div><div style="flex:${m[1][1]+m[2][1]}">${cel(1)+cel(2)}</div><div style="flex:${m[3][1]+m[4][1]}">${cel(3)+cel(4)}</div>`;
 revelar();
