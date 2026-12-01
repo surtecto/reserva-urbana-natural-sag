@@ -40,7 +40,7 @@
 <script src="assets/vendor/leaflet.js"></script>
 <script src="data.js"></script><script src="data2.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
 <script>
-const map=L.map("map",{zoomControl:true}).setView([-34.4425,-59.4595],15);
+const map=L.map("map",{zoomControl:true,scrollWheelZoom:false}).setView([-34.4425,-59.4595],15);
 const FONDOS={"Satélite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imágenes © Esri y proveedores"}),
  "Calles":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
  "Relieve":L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap, © OpenStreetMap"})};
@@ -67,11 +67,11 @@ const T=[
  {p:[de("2020")[0].lat,de("2020")[0].lon],e:"📜",t:"La cañada histórica",x:"Cartografía de 1828 a 1884, foto aérea de 1984 y el arroyo rectificado.",i:["1828-carta-benoit","1862-plano-gonnet","1871-terreno-del-santo","1884-loteo","1984-aerea-2","2024-rectificacion"],h:"tiempo.html"}];
 const temas=L.layerGroup(T.map(t=>L.marker(t.p,{icon:L.divIcon({className:"",html:`<div class="tema">${t.e}</div>`,iconSize:[34,34]}),zIndexOffset:500}).bindPopup(`<b>${t.t}</b><br>${t.x}${mini(t.i)}${t.v?`<p style="margin:8px 0 0"><a href="#" data-video="video/${t.v}.mp4" data-pie="${t.t}">▶ Ver video</a></p>`:""}<p style="margin:8px 0 0"><a href="${t.h}">Abrir contenido →</a></p>`)));
 const CAPAS=[["Fotos geolocalizadas",fotos,"#ff8a3c"],["Temas y proyectos",temas,"#c8f04a"],["Huella del relevamiento 2022",huella,"#c8f04a"]];
-$("#capas").innerHTML=CAPAS.map((c,i)=>`<label><input type="checkbox" checked data-k="${i}"><i style="background:${c[2]}"></i>${c[0]}</label>`).join("")+Object.entries(COL).map(([y,c])=>`<label style="padding-left:28px;font-size:.82rem;color:var(--tenue)"><i style="background:${c}"></i>${y} · ${de(y).length} fotos</label>`).join("");
+$("#capas").innerHTML=CAPAS.map((c,i)=>`<label><input type="checkbox" checked data-k="${i}"><i style="background:${c[2]}"></i>${c[0]}</label>`).join("")+Object.entries(COL).map(([y,c])=>`<label style="padding-left:28px;font-size:.82rem;color:var(--tenue)"><i style="background:${c}"></i>${y} · ${de(y).length} ${de(y).length===1?"foto":"fotos"}</label>`).join("");
 CAPAS.forEach(c=>c[1].addTo(map));
 $("#capas").onchange=e=>{const c=CAPAS[+e.target.dataset.k]; e.target.checked?c[1].addTo(map):map.removeLayer(c[1]);};
 $("#fondos").innerHTML=Object.keys(FONDOS).map((k,i)=>`<label><input type="radio" name="f" value="${k}" ${i?"":"checked"}>${k}</label>`).join("");
 $("#fondos").onchange=e=>{Object.values(FONDOS).forEach(l=>map.removeLayer(l)); FONDOS[e.target.value].addTo(map);};
 $("#anio").oninput=e=>{const y=+e.target.value; $("#aniot").textContent=y===2019?"Todos los años":(COL[y]?y+" · "+de(""+y).length+" fotos":y+" · sin vuelos"); marc.forEach(m=>{(y===2019||m.y===y)?fotos.addLayer(m):fotos.removeLayer(m)}); const s=marc.filter(m=>y===2019||m.y===y); if(s.length&&y!==2019)map.flyToBounds(L.latLngBounds(s.map(m=>m.getLatLng())).pad(.6),{duration:1.2});};
-map.flyTo([-34.4425,-59.4595],16,{duration:2});
+map.on("click",()=>map.scrollWheelZoom.enable()); map.flyTo([-34.4425,-59.4595],16,{duration:2});
 </script></body></html>
