@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mapa{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+#map{height:74vh;min-height:520px;border-radius:18px;border:1px solid var(--linea);background:var(--humedal)}
+.panel{max-height:74vh;overflow:auto;padding:18px}
+.panel h3{font-size:1.1rem;margin:14px 0 8px;color:var(--lima)}
+.panel label{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.92rem;cursor:pointer}
+.panel label i{width:14px;height:14px;border-radius:50%;flex:none}
+.panel input{accent-color:var(--lima);width:17px;height:17px}
+.panel small{color:var(--tenue);display:block;margin-top:10px}
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--crema);border-radius:14px}
+.leaflet-popup-tip{background:var(--panel)}
+.leaflet-popup-content{margin:10px;width:270px!important;font-family:var(--ui)}
+.leaflet-popup-content img{border-radius:8px;cursor:zoom-in;margin-bottom:8px}
+.leaflet-popup-content b{font-family:var(--disp);font-size:1.05rem}
+.pin{width:16px;height:16px;border-radius:50%;border:2px solid #081c1a;box-shadow:0 0 0 0 currentColor;animation:late 2.4s infinite}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.tema{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:2px solid #081c1a;background:var(--lima);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+#anio{width:100%}
+.mini{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
+.mini img{height:64px;width:90px;object-fit:cover;flex:none;margin:0}
+@media (max-width:900px){.mapa{grid-template-columns:1fr}.panel{max-height:none}}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Mapa</div><h1>Todo lo que tiene <em>lugar</em></h1>
+<p>Las fotos de dron están ubicadas por su GPS. Los planos, las ortofotos y el modelo de elevación se abren desde el punto del sitio al que corresponden.</p></div></header>
+<section style="padding-top:0"><div class="wrap"><div class="mapa">
+<aside class="card panel">
+<h3 style="margin-top:0">Recorrer por año</h3>
+<input type="range" id="anio" min="2019" max="2025" step="1" value="2019"><div id="aniot" style="font-family:var(--disp);font-size:1.5rem">Todos los años</div>
+<h3>Capas</h3><div id="capas"></div>
+<h3>Fondo</h3><div id="fondos"></div>
+<small>La huella del relevamiento es el contorno de las posiciones del dron en enero de 2022; no es el límite legal de la Reserva. Los íconos de tema están puestos sobre posiciones de vuelo cercanas: son referencias, no ubicaciones exactas. Las ortofotos y el modelo de elevación todavía no están georreferenciados en coordenadas geográficas, por eso se muestran como imágenes y no superpuestos.</small>
+</aside>
+<div id="map"></div>
+</div></div></section>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
+<script>
+const map=L.map("map",{zoomControl:true}).setView([-34.4425,-59.4595],15);
+const FONDOS={"Satélite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imágenes © Esri y proveedores"}),
+ "Calles":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+ "Relieve":L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap, © OpenStreetMap"})};
+FONDOS["Satélite"].addTo(map);
+const COL={2020:"#e9c46a",2022:"#c8f04a",2023:"#39c6d6",2024:"#b07cff",2025:"#ff8a3c"};
+const prom=a=>[a.reduce((s,p)=>s+p.lat,0)/a.length,a.reduce((s,p)=>s+p.lon,0)/a.length];
+const de=y=>GEO.filter(g=>g.f.startsWith(y));
+// Capa: fotos geolocalizadas
+const fotos=L.layerGroup(), marc=[];
+const fechaLarga=f=>new Date(f+"T12:00").toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
+GEO.forEach(g=>{ const y=+g.f.slice(0,4), m=L.marker([g.lat,g.lon],{icon:L.divIcon({className:"",html:`<div class="pin" style="background:${COL[y]}"></div>`,iconSize:[16,16]})});
+  m.bindPopup(`<img loading="lazy" src="img/geo/${g.id}.jpg" data-img="img/geo/${g.id}.jpg" data-pie="${y===2020?"Fotografía de campo":"Fotografía de dron"}, ${fechaLarga(g.f)}"><b>${y===2020?"Foto de campo":"Foto de dron"}</b><br>${fechaLarga(g.f)}`); m.y=y; marc.push(m); fotos.addLayer(m); });
+// Capa: huella del relevamiento 2022 (envolvente convexa)
+function envolvente(p){ p=[...p].sort((a,b)=>a[1]-b[1]||a[0]-b[0]); const cr=(o,a,b)=>(a[1]-o[1])*(b[0]-o[0])-(a[0]-o[0])*(b[1]-o[1]), lo=[],up=[];
+  p.forEach(q=>{while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}); [...p].reverse().forEach(q=>{while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}); return lo.slice(0,-1).concat(up.slice(0,-1)); }
+const huella=L.polygon(envolvente(de("2022").map(g=>[g.lat,g.lon])),{color:"#c8f04a",weight:2,dashArray:"6 6",fillOpacity:.12}).bindPopup("<b>Huella del relevamiento con dron</b><br>20 y 25 de enero de 2022 · 721 fotografías. Contorno de las posiciones de vuelo, no límite legal.");
+// Capa: temas (contenido no georreferenciado, abierto desde su lugar)
+const mini=ids=>`<div class="mini">${ids.map(i=>`<img loading="lazy" src="img/${i}.jpg" data-img="img/${i}.jpg" data-pie="${GALERIA[i]}">`).join("")}</div>`;
+const T=[
+ {p:prom(de("2022")),e:"🌾",t:"Reserva Urbana Natural",x:"15,47 ha de humedal y pastizal. Ortomosaico, curvas de nivel y planos del relevamiento.",i:["2022-relevamiento","2022-plano-cad","2023-ortofoto","2024-dem","2024-plan-manejo-plano","2024-perfil-long"],h:"plan.html"},
+ {p:prom(de("2025")),e:"🪵",t:"Sendero y pasarela de madera",x:"Sendero perimetral construido y tramo elevado sobre el humedal.",i:["2024-sendero-plano","2024-sendero","2024-sendero-detalle","2025-dron-a"],v:"2025-03-sendero-a",h:"visor.html?d=2024-proyecto-sendero-madera"},
+ {p:prom(de("2023")),e:"🌳",t:"Parque Urbano Natural",x:"Doce hectáreas con pastizales, puentes peatonales y centro de interpretación en proyecto.",i:["2023-pun-plano","2023-pun-render-a","2023-pun-render-b","2025-pun-plano","2023-360"],v:"2023-02-panoramica",h:"visor.html?d=2025-proyecto-parque-urbano-natural"},
+ {p:prom(de("2024").slice(0,1)),e:"🗺️",t:"Borde urbano y proyecto de obras",x:"Miradores, mojones y cartelería del proyecto de 2023; calle nueva entre Reserva y Parque.",i:["2023-run-plano","2023-run-render-a","2023-run-render-b","2023-cartel-mapa","2023-estructura-vial"],h:"visor.html?d=2023-proyecto-run-obras"},
+ {p:[de("2020")[0].lat,de("2020")[0].lon],e:"📜",t:"La cañada histórica",x:"Cartografía de 1828 a 1884, foto aérea de 1984 y el arroyo rectificado.",i:["1828-carta-benoit","1862-plano-gonnet","1871-terreno-del-santo","1884-loteo","1984-aerea-2","2024-rectificacion"],h:"tiempo.html"}];
+const temas=L.layerGroup(T.map(t=>L.marker(t.p,{icon:L.divIcon({className:"",html:`<div class="tema">${t.e}</div>`,iconSize:[34,34]}),zIndexOffset:500}).bindPopup(`<b>${t.t}</b><br>${t.x}${mini(t.i)}${t.v?`<p style="margin:8px 0 0"><a href="#" data-video="video/${t.v}.mp4" data-pie="${t.t}">▶ Ver video</a></p>`:""}<p style="margin:8px 0 0"><a href="${t.h}">Abrir contenido →</a></p>`)));
+const CAPAS=[["Fotos geolocalizadas",fotos,"#ff8a3c"],["Temas y proyectos",temas,"#c8f04a"],["Huella del relevamiento 2022",huella,"#c8f04a"]];
+$("#capas").innerHTML=CAPAS.map((c,i)=>`<label><input type="checkbox" checked data-k="${i}"><i style="background:${c[2]}"></i>${c[0]}</label>`).join("")+Object.entries(COL).map(([y,c])=>`<label style="padding-left:28px;font-size:.82rem;color:var(--tenue)"><i style="background:${c}"></i>${y} · ${de(y).length} fotos</label>`).join("");
+CAPAS.forEach(c=>c[1].addTo(map));
+$("#capas").onchange=e=>{const c=CAPAS[+e.target.dataset.k]; e.target.checked?c[1].addTo(map):map.removeLayer(c[1]);};
+$("#fondos").innerHTML=Object.keys(FONDOS).map((k,i)=>`<label><input type="radio" name="f" value="${k}" ${i?"":"checked"}>${k}</label>`).join("");
+$("#fondos").onchange=e=>{Object.values(FONDOS).forEach(l=>map.removeLayer(l)); FONDOS[e.target.value].addTo(map);};
+$("#anio").oninput=e=>{const y=+e.target.value; $("#aniot").textContent=y===2019?"Todos los años":(COL[y]?y+" · "+de(""+y).length+" fotos":y+" · sin vuelos"); marc.forEach(m=>{(y===2019||m.y===y)?fotos.addLayer(m):fotos.removeLayer(m)}); const s=marc.filter(m=>y===2019||m.y===y); if(s.length&&y!==2019)map.flyToBounds(L.latLngBounds(s.map(m=>m.getLatLng())).pad(.6),{duration:1.2});};
+map.flyTo([-34.4425,-59.4595],16,{duration:2});
+</script></body></html>

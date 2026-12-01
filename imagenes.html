@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imágenes y videos · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vids .card{padding:0;overflow:hidden}
+.vids video{width:100%;aspect-ratio:16/9;background:#000}
+.vids p{margin:0;padding:12px 16px}
+.vids span{color:var(--tenue);font-size:.86rem}
+.serie{padding:22px 0;border-top:1px solid var(--linea)}
+.serie h2{font-size:2rem}.serie h2 span{color:var(--sol);font-style:italic;font-weight:400}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Imágenes y videos</div><h1>Mirar la <em>cañada</em></h1>
+<p>Doscientos años de miradas: mensuras, fotos de campo, vuelos de dron, planos y carteles. No se publican los registros donde aparecen estudiantes.</p></div></header>
+<section style="padding-top:0"><div class="wrap"><h2 class="t rev">Desde el aire</h2><div class="vids" id="vids"></div></div></section>
+<div class="wrap" id="series"></div>
+<script src="data.js"></script><script src="data2.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
+<script>
+$("#vids").innerHTML=VIDEOS.map(v=>`<div class="card rev"><video controls preload="none" poster="video/${v.id}.jpg" src="video/${v.id}.mp4" muted playsinline></video><p><b>${v.t}</b><br><span>${v.f}</span></p></div>`).join("");
+const S=[["Cartografía histórica","La cañada dibujada antes de ser fotografiada.",/^(18|1984|2012|2024-rectif)/],
+ ["En el terreno","El pastizal, el arroyo y sus bordes a la altura de los ojos.",/(foto|arroyo-|canada-pan|papelera)/],
+ ["Desde arriba","Satélite, dron, ortofotos y modelo de elevación.",/(dron|panoramica|sat|ortofoto|360|relevamiento|dem|cuencas|aerea)/],
+ ["El proyecto","Del borrador de 2008 a los senderos construidos.",/(borrador|sectores|paseo|costa|parque|anteproyecto|plano|render|sendero|veredas|estructura|perfil|proyecto|area-afectada|zonas)/],
+ ["Comunicar","Carteles, convocatorias e identidad.",/(flyer|cartel|logo)/]];
+const usados=new Set(), ks=Object.keys(GALERIA);
+$("#series").innerHTML=S.map(([t,x,re])=>{ const ids=ks.filter(k=>!usados.has(k)&&re.test(k)); ids.forEach(k=>usados.add(k));
+  return `<section class="serie rev"><h2>${t} <span>${ids.length}</span></h2><p class="sub">${x}</p>${carrusel(ids.map(k=>foto(k,GALERIA[k])))}</section>`; }).join("")
+ +`<section class="serie rev"><h2>Los vuelos, foto por foto <span>${GEO.length}</span></h2><p class="sub">Fotografías con posición GPS. <a href="mapa.html">Verlas en el mapa</a>.</p>${carrusel(GEO.map(g=>foto(g.id,(g.f.startsWith("2020")?"Foto de campo, ":"Dron, ")+g.f.split("-").reverse().join("/"),"img/geo")))}</section>`;
+revelar();
+</script></body></html>

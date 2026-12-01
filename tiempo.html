@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea de tiempo · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+#lienzo{width:100%;display:block;border-radius:18px;background:linear-gradient(180deg,rgba(14,53,50,.85),rgba(8,28,26,.9));border:1px solid var(--linea);cursor:grab;touch-action:none;user-select:none}
+#lienzo:active{cursor:grabbing}
+#lienzo text{font-family:var(--ui);fill:var(--crema)}
+.it{cursor:pointer;transition:opacity .2s}
+.it:hover{opacity:.75}
+.controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.controles .sep{flex:1}
+#detalle{margin-top:16px;display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
+#detalle h3{font-size:1.7rem;margin:.2em 0 .3em}
+#detalle .fecha{color:var(--sol);font-family:var(--disp);font-size:1.05rem}
+#detalle .src{font-size:.82rem;color:var(--tenue)}
+.reloj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.reloj .card b{display:block;font-family:var(--disp);font-size:2.1rem;color:var(--lima);line-height:1}
+.reloj .card span{font-size:.86rem;color:var(--tenue)}
+.hc{padding:16px 18px;cursor:pointer}
+.hc .f{font-size:.78rem;color:var(--sol);letter-spacing:.04em}
+.hc h4{font-size:1.08rem;margin:.25em 0}
+.hc p{margin:0;font-size:.86rem;color:var(--tenue);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hc i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media (max-width:860px){#detalle{grid-template-columns:1fr}}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Línea de tiempo</div>
+<h1>Quince millones de años <em>y cinco</em></h1>
+<p>La Reserva tiene cinco años como norma y millones como suelo. La escala es logarítmica: cada tramo hacia la izquierda abarca diez veces más tiempo. Arrastrá para desplazarte, usá la rueda para acercarte y tocá cualquier hecho.</p></div></header>
+<section style="padding-top:0"><div class="wrap">
+<div class="controles"><button class="btn on" data-pre="0">Tiempo profundo</button><button class="btn" data-pre="1">Hielo y Holoceno</button><button class="btn" data-pre="2">La ciudad</button><button class="btn" data-pre="3">La Reserva</button><span class="sep"></span><button class="btn s" id="play">▶ Recorrer</button></div>
+<div class="pills" id="carr"></div>
+<svg id="lienzo"></svg>
+<div id="detalle" class="card"></div>
+</div></section>
+<section><div class="wrap"><h2 class="t rev">Si todo ese tiempo fuera un solo día</h2><p class="sub rev">Quince millones de años comprimidos en veinticuatro horas.</p>
+<div class="reloj" id="reloj"></div></div></section>
+<section><div class="wrap"><h2 class="t">En la ventana visible</h2><p class="sub" id="cuantos"></p><div class="grid g3" id="lista"></div></div></section>
+<script src="data.js"></script><script src="data2.js"></script><script src="assets/site.js"></script>
+<script>
+const NS="http://www.w3.org/2000/svg", MINA=0.08;
+const ERAS=[[23e6,5.3e6,"Mioceno"],[5.3e6,2.6e6,"Plioceno"],[2.6e6,11700,"Pleistoceno"],[11700,447,"Holoceno"],[447,217,"Colonia"],[217,127,"Siglo XIX"],[127,27,"Siglo XX"],[27,MINA,"Siglo XXI"]];
+const PRE=[[15e6,MINA],[40000,MINA],[520,MINA],[28,MINA]];
+function carrilDe(h){ if(h.e==="origen")return "gente"; if(h.ejes.includes("leg")||h.ejes.includes("jur"))return "norma"; if(h.ejes.includes("cie")||h.ejes.includes("obr"))return "ciencia"; return "gestion"; }
+const ITEMS=[...PROFUNDO.map(p=>({l:p.l,a:p.a,b:p.b,t:p.t,x:p.x,src:p.s,sp:p.sp,f:hace(p.a,p.b)})),
+  ...HECHOS.map(h=>({l:carrilDe(h),a:Math.max(MINA,HOY-h.y),b:Math.max(MINA,HOY-(h.y2||h.y)),t:h.t,x:h.x,src:h.src,f:h.f,img:h.img,video:h.video,doc:h.doc}))];
+function hace(a,b){ const f=v=>v>=1e6?(v/1e6).toLocaleString("es-AR")+" millones de años":v>=2000?Math.round(v/1000).toLocaleString("es-AR")+" mil años":null;
+  if(b<1) return f(a)?"Desde hace "+f(a)+" hasta hoy":"Desde "+Math.round(HOY-a)+" hasta hoy";
+  if(!f(a)) return Math.round(HOY-a)+(b!==a?" – "+Math.round(HOY-b):"");
+  return "Hace "+f(a)+(b!==a?" – "+(f(b)||"año "+Math.round(HOY-b)):""); }
+let dom=[...PRE[0]], apag=new Set(), sel=null, W=1200;
+const svg=$("#lienzo"), LH=80, TOP=64, H=TOP+CARRILES.length*LH+34;
+const U=v=>Math.log10(Math.max(MINA,v)), X=v=>(U(dom[0])-U(v))/(U(dom[0])-U(dom[1]))*(W-150)+150;
+function el(n,a,p=svg){ const e=document.createElementNS(NS,n); for(const k in a)e.setAttribute(k,a[k]); p.appendChild(e); return e; }
+function pinta(){
+  W=svg.clientWidth||1200; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px"; svg.innerHTML="";
+  ERAS.forEach(([a,b,t],i)=>{ const x1=Math.max(150,X(a)),x2=Math.min(W,X(b)); if(x2-x1<4)return;
+    el("rect",{x:x1,y:8,width:x2-x1,height:24,rx:6,fill:i%2?"rgba(246,241,223,.10)":"rgba(246,241,223,.05)"});
+    if(x2-x1>70){ const tx=el("text",{x:(x1+x2)/2,y:25,"text-anchor":"middle","font-size":12,opacity:.85}); tx.textContent=t; } });
+  for(let k=-1;k<=7;k++){ [1,2,5].forEach(m=>{ const v=m*Math.pow(10,k); if(v>dom[0]||v<dom[1])return; const x=X(v);
+    el("line",{x1:x,x2:x,y1:38,y2:H-26,stroke:"rgba(246,241,223,"+(m===1?.16:.06)+")"});
+    if(v>=1&&(m===1||(U(dom[0])-U(dom[1]))<3.2)){ const tx=el("text",{x:x,y:52,"text-anchor":"middle","font-size":11,opacity:m===1?.9:.55}); tx.textContent=v>=1e6?v/1e6+" Ma":v>=2000?v/1000+" mil años":Math.round(HOY-v); } }); }
+  CARRILES.forEach((c,i)=>{ const y=TOP+i*LH, off=apag.has(c.id);
+    el("line",{x1:0,x2:W,y1:y,y2:y,stroke:"rgba(246,241,223,.08)"});
+    const tx=el("text",{x:14,y:y+LH/2+2,"font-size":13,"font-weight":700,fill:c.c,opacity:off?.3:1}); tx.textContent=c.t; tx.style.fill=c.c;
+    if(off)return; const fin=[150,150,150];
+    ITEMS.filter(o=>o.l===c.id&&o.a>=dom[1]&&o.b<=dom[0]).sort((p,q)=>q.a-p.a).forEach(o=>{
+      const x1=Math.max(150,X(Math.min(o.a,dom[0]))), x2=Math.min(W-4,X(Math.max(o.b,dom[1]))), libre=fin.findIndex(v=>x1>v+6), fila=libre>=0?libre:fin.indexOf(Math.min(...fin)), yy=y+17+fila*23, g=el("g",{class:"it"});
+      g.onclick=()=>elegir(o);
+      if(x2-x1>10) el("rect",{x:x1,y:yy-8,width:x2-x1,height:16,rx:8,fill:c.c,opacity:o===sel?1:.55,stroke:o===sel?"#fff":"none","stroke-width":2},g);
+      else el("circle",{cx:x1,cy:yy,r:o===sel?9:6,fill:c.c,stroke:o===sel?"#fff":"rgba(8,28,26,.9)","stroke-width":2},g);
+      const lx=Math.max(x1,150)+(x2-x1>10?8:11), ancho=o.t.length*6.3+16;
+      if(x2-x1>ancho){ const t=el("text",{x:lx,y:yy+4,"font-size":11.5,"font-weight":700},g); t.textContent=o.t; t.style.fill="#081c1a"; fin[fila]=x2; }
+      else if(libre>=0&&lx+ancho<W){ const t=el("text",{x:Math.max(x2,x1)+10,y:yy+4,"font-size":11.5,opacity:.92},g); t.textContent=o.t; fin[fila]=Math.max(x2,x1)+ancho; }
+      else fin[fila]=Math.max(fin[fila],x2+10);
+      const ti=el("title",{},g); ti.textContent=o.f+" · "+o.t; }); });
+  const xh=X(MINA); el("line",{x1:xh,x2:xh,y1:38,y2:H-26,stroke:"var(--sol)","stroke-dasharray":"4 4"});
+  lista();
+}
+function elegir(o){ sel=o; pinta(); const c=CARRILES.find(k=>k.id===o.l), d=$("#detalle");
+  const tira=(o.video?[`<figure class="foto" data-video="video/${o.video}.mp4" data-pie="${o.t}"><img src="video/${o.video}.jpg" alt=""><figcaption>▶ Video</figcaption></figure>`]:[]).concat((o.img||[]).map(i=>foto(i,GALERIA[i])));
+  d.innerHTML=`<div><span class="chip" style="color:${c.c}">${c.t}</span><div class="fecha" style="margin-top:10px">${o.f}</div><h3>${o.t}</h3><p>${o.x}</p>${o.sp?`<p><button class="btn" data-sp="${o.sp}">Ver la especie</button></p>`:""}<p class="src">Fuente: ${o.src}${o.doc?` · <a href="visor.html?d=${o.doc.replace(".pdf","")}">Abrir el documento</a>`:""}</p></div><div>${tira.length?carrusel(tira):`<p class="src">Sin imágenes asociadas en el archivo.</p>`}</div>`;
+  marcarEspecies($("#detalle p")); }
+function lista(){ const v=ITEMS.filter(o=>!apag.has(o.l)&&o.a>=dom[1]&&o.b<=dom[0]).sort((p,q)=>q.a-p.a);
+  $("#cuantos").textContent=v.length+" hechos entre "+hace(dom[0],dom[0]).toLowerCase()+" y hoy.";
+  $("#lista").innerHTML=v.map(o=>{const c=CARRILES.find(k=>k.id===o.l);return `<article class="card hc" data-i="${ITEMS.indexOf(o)}"><div class="f"><i style="background:${c.c}"></i>${o.f}</div><h4>${o.t}</h4><p>${o.x}</p></article>`}).join(""); }
+$("#lista").onclick=e=>{const c=e.target.closest(".hc"); if(c){elegir(ITEMS[+c.dataset.i]); svg.scrollIntoView({behavior:"smooth",block:"center"});}};
+// Zoom animado
+let anim=null;
+function ir(dest,ms=1300){ cancelAnimationFrame(anim); const d0=dom.map(U), d1=dest.map(U), t0=performance.now();
+  (function paso(t){ const k=Math.min(1,(t-t0)/ms), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; dom=d0.map((v,i)=>Math.pow(10,v+(d1[i]-v)*e)); pinta(); if(k<1)anim=requestAnimationFrame(paso); })(t0); }
+$$("[data-pre]").forEach(b=>b.onclick=()=>{ $$("[data-pre]").forEach(x=>x.classList.toggle("on",x===b)); ir(PRE[+b.dataset.pre]); });
+let tour=null; $("#play").onclick=()=>{ if(tour){clearInterval(tour);tour=null;$("#play").textContent="▶ Recorrer";return;} let i=0; $("#play").textContent="■ Detener"; const paso=()=>{ $$("[data-pre]")[i%4].click(); i++; }; paso(); tour=setInterval(paso,3600); };
+svg.addEventListener("wheel",e=>{ e.preventDefault(); const r=svg.getBoundingClientRect(), fx=Math.max(0,(e.clientX-r.left-150)/(W-150)), u0=U(dom[0]), u1=U(dom[1]), uc=u0-(u0-u1)*fx, z=e.deltaY>0?1.18:.85;
+  let n0=uc+(u0-uc)*z, n1=uc-(uc-u1)*z; n0=Math.min(U(15e6),n0); n1=Math.max(U(MINA),n1); if(n0-n1>.25){dom=[Math.pow(10,n0),Math.pow(10,n1)]; pinta();} },{passive:false});
+let arr=null; svg.addEventListener("pointerdown",e=>{arr={x:e.clientX,d:dom.map(U)};});
+window.addEventListener("pointermove",e=>{ if(!arr)return; const du=(e.clientX-arr.x)/(W-150)*(arr.d[0]-arr.d[1]); let n0=arr.d[0]+du,n1=arr.d[1]+du; if(n0>U(15e6)){n1-=n0-U(15e6);n0=U(15e6);} if(n1<U(MINA)){n0+=U(MINA)-n1;n1=U(MINA);} dom=[Math.pow(10,n0),Math.pow(10,n1)]; pinta(); });
+window.addEventListener("pointerup",()=>arr=null);
+$("#carr").innerHTML=CARRILES.map(c=>`<button class="btn s on" data-c="${c.id}" style="border-color:${c.c}">${c.t}</button>`).join("");
+$("#carr").onclick=e=>{const b=e.target.closest("[data-c]"); if(!b)return; b.classList.toggle("on"); apag.has(b.dataset.c)?apag.delete(b.dataset.c):apag.add(b.dataset.c); pinta();};
+const seg=a=>a/15e6*86400;
+$("#reloj").innerHTML=[[2.6e6,"empieza a caer el loess","h"],[14000,"llegan los primeros pobladores","s"],[11700,"se forman los suelos pampeanos","s"],[236,"se mide el pueblo desde la cañada","s"],[26,"el Código zonifica el arroyo como parque","s"],[5.2,"la ordenanza protege la Reserva","s"]].map(([a,t,u])=>{const s=seg(a);const v=u==="h"?(s/3600):s;return `<div class="card rev"><b><span class="rev" data-cuenta="${v.toFixed(2)}" data-dec="2">0</span> ${u==="h"?"h":"s"}</b><span>antes de la medianoche ${t}</span></div>`}).join("");
+window.addEventListener("resize",pinta); pinta(); elegir(ITEMS.find(o=>o.t.includes("loess"))); revelar();
+setTimeout(()=>ir(PRE[0],1),0);
+</script></body></html>

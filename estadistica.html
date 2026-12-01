@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadística · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tema{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center;padding:34px 0;border-top:1px solid var(--linea)}
+.tema:nth-child(even) .txt{order:2}
+.tema h3{font-size:1.9rem;margin:.2em 0 .4em}
+.tema .num{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,7vw,5.4rem);line-height:.9;color:var(--lima)}
+.tema p{color:var(--tenue);max-width:46ch}
+.lienzo{position:relative;height:340px}
+.waffle{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}
+.waffle i{aspect-ratio:1;border-radius:5px;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.in .waffle i{transform:scale(1)}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.84rem;color:var(--tenue)}
+.ley b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.areas{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;min-height:300px}
+.areas div{background:var(--lima);color:var(--noche);border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:.78rem;font-weight:700;line-height:1.15;transform-origin:bottom left;transform:scale(0);transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+.in .areas div{transform:scale(1)}
+.mosaico{display:flex;height:300px;gap:6px}
+.mosaico>div{display:flex;flex-direction:column;gap:6px}
+.mosaico span{border-radius:10px;padding:10px;font-size:.8rem;font-weight:700;color:var(--noche);display:flex;flex-direction:column;justify-content:space-between;flex:1;opacity:0;transition:opacity .8s}
+.in .mosaico span{opacity:1}
+.picto{display:flex;flex-wrap:wrap;gap:6px;font-size:1.7rem;line-height:1}
+.picto span{opacity:0;transform:translateY(10px);transition:all .4s}
+.in .picto span{opacity:1;transform:none}
+@media (max-width:860px){.tema{grid-template-columns:1fr}.tema:nth-child(even) .txt{order:0}}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Estadística</div><h1>Lo que se <em>midió</em></h1>
+<p>Cada tema con el gráfico que mejor lo cuenta. Las cifras salen de los documentos del archivo. Tocá una especie para ver su foto y su ficha.</p></div></header>
+<div class="wrap">
+
+<article class="tema rev"><div class="txt"><div class="kick">Flora · UNLu 2022</div><div class="num"><span class="rev" data-cuenta="107">0</span></div><h3>especies en primavera</h3>
+<p>Tres recorridos sobre la misma área. La diversidad sube con la primavera y vuelve a bajar. En el texto del informe la primavera figura con 54 especies; la tabla y sus porcentajes corresponden a 107.</p></div>
+<div class="lienzo"><canvas id="c1"></canvas></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Origen</div><div class="num"><span class="rev" data-cuenta="51.5" data-dec="1">0</span>%</div><h3>nativas, 48,5 % exóticas</h3>
+<p>La mitad de lo que crece llegó después de 1580. Cada anillo es un recorrido: invierno adentro, fin de primavera afuera. La proporción casi no cambia con la estación.</p></div>
+<div class="lienzo"><canvas id="c2"></canvas></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Familias botánicas</div><div class="num"><span class="rev" data-cuenta="30">0</span></div><h3>familias, tres dominan</h3>
+<p>Cada cuadro es una de las 78 especies del recorrido de invierno. Asteráceas, gramíneas y leguminosas suman más de la mitad: es la firma de un pastizal.</p></div>
+<div><div class="waffle" id="waffle"></div><div class="ley"><span><b style="background:#c8f04a"></b>Asteráceas 30,8 %</span><span><b style="background:#39c6d6"></b>Gramíneas 14,1 %</span><span><b style="background:#ff8a3c"></b>Leguminosas 9 %</span><span><b style="background:#2a5b56"></b>Otras 27 familias</span></div></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Ordenanza 92/21 · Anexo I</div><div class="num"><span class="rev" data-cuenta="33">0</span></div><h3>especies nativas protegidas</h3>
+<p>La ordenanza las lista por forma de vida. Arbustos y herbáceas son seis de cada diez: lo que se protege es, sobre todo, el estrato bajo.</p></div>
+<div><div class="picto" id="picto"></div><div class="ley"><span>🌿 Arbustos 10</span><span>🌼 Herbáceas 10</span><span>🌳 Árboles 5</span><span>🍃 Trepadoras 4</span><span>🌾 Pastos 3</span><span>🪴 Epífita 1</span></div></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Clima</div><div class="num"><span class="rev" data-cuenta="1014">0</span></div><h3>milímetros de lluvia por año</h3>
+<p>La primera versión del plan consignaba entre 400 y 600 mm, propios de un clima semiárido. La revisión de 2026 lo corrige: el dato local cae dentro del rango de la Pampa Ondulada. Cambia el diseño hidrológico y la restauración.</p></div>
+<div class="lienzo"><canvas id="c5"></canvas></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Superficies</div><div class="num"><span class="rev" data-cuenta="15.47" data-dec="2">0</span></div><h3>hectáreas declaradas</h3>
+<p>Los cuadrados están a escala entre sí. La meta de 2008 eran 40 ha entre parque y reserva; lo que se consiguió es menos, pero es municipal.</p></div>
+<div class="areas" id="areas"></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Obras · mayo de 2023</div><div class="num">$ <span class="rev" data-cuenta="9.95" data-dec="2">0</span> M</div><h3>el primer presupuesto</h3>
+<p>Un tercio va a los senderos de hormigón. Cada rectángulo ocupa lo que pesa en el total, a valores de esa fecha.</p></div>
+<div class="mosaico" id="mosaico"></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Espacio verde · informe de 2010</div><div class="num"><span class="rev" data-cuenta="35.65" data-dec="2">0</span></div><h3>m² por habitante con la Reserva</h3>
+<p>La ciudad ya superaba el mínimo que recomienda la OMS. Con la Reserva y el Paseo casi lo duplica. El cálculo usa la población del censo de 2001.</p></div>
+<div class="lienzo"><canvas id="c8"></canvas></div></article>
+
+<article class="tema rev"><div class="txt"><div class="kick">Relieve</div><div class="num"><span class="rev" data-cuenta="43">0</span></div><h3>metros sobre el nivel del mar</h3>
+<p>Cota media de la Reserva. El partido va de 37 a 64 msnm: en la llanura, unos pocos metros deciden dónde queda el agua.</p></div>
+<div class="lienzo"><canvas id="c9"></canvas></div></article>
+</div>
+
+<section><div class="wrap"><h2 class="t rev">Las especies, una por una</h2><p class="sub rev">Las que nombran el relevamiento de la UNLu, la ordenanza y el plan. La fauna es la que el plan espera encontrar: todavía no hay inventario de campo.</p>
+<div class="pills" id="fsp"><button class="btn on" data-o="">Todas</button><button class="btn s" data-o="nativa">Nativas</button><button class="btn s" data-o="exótica">Exóticas</button><button class="btn s" data-o="fauna">Fauna</button></div>
+<div class="grid g4" id="esp"></div></div></section>
+
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="assets/site.js"></script>
+<script>
+Chart.defaults.color="#a9c2b8"; Chart.defaults.font.family="Space Grotesk"; Chart.defaults.borderColor="rgba(246,241,223,.12)";
+const L="#c8f04a",A="#39c6d6",S="#ff8a3c",V="#b07cff",P="#e9c46a";
+const defs={
+ c1:{type:"polarArea",data:{labels:["Invierno · 27 jun","Primavera · 26 sep","Fin de primavera · 16 nov"],datasets:[{data:[78,107,82],backgroundColor:[A+"cc",L+"cc",S+"cc"],borderWidth:0}]},options:{animation:{duration:1800},scales:{r:{ticks:{backdropColor:"transparent"}}}}},
+ c2:{type:"doughnut",data:{labels:["Nativas","Exóticas"],datasets:[{label:"Fin de primavera",data:[52.5,47.5],backgroundColor:[L,S]},{label:"Primavera",data:[51.5,48.5],backgroundColor:[L+"bb",S+"bb"]},{label:"Invierno",data:[50,50],backgroundColor:[L+"77",S+"77"]}]},options:{cutout:"28%",animation:{animateRotate:true,duration:2000},borderWidth:3,borderColor:"#081c1a"}},
+ c5:{type:"bar",data:{labels:["Plan original","Rango regional","Dato local 1991–2000"],datasets:[{data:[[400,600],[950,1100],[1004,1024]],backgroundColor:[S,A,L],borderRadius:8,barThickness:34}]},options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataIndex===2?"≈ 1.014 mm":c.raw[0]+" a "+c.raw[1]+" mm"}}},scales:{x:{min:0,max:1200,title:{display:true,text:"mm por año"}}},animation:{duration:1800}}},
+ c8:{type:"bar",data:{labels:["Mínimo OMS","Giles en 2010","Con Reserva y Paseo"],datasets:[{data:[10,20.53,35.65],backgroundColor:[P,A,L],borderRadius:10}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"m² por habitante"}}},animation:{duration:1600,easing:"easeOutBounce"}}},
+ c9:{type:"line",data:{labels:["Mínima del partido","Reserva (media)","Máxima del partido"],datasets:[{data:[37,43,64],borderColor:L,backgroundColor:L+"33",fill:true,tension:.45,pointRadius:7,pointBackgroundColor:S}]},options:{plugins:{legend:{display:false}},scales:{y:{min:30,title:{display:true,text:"msnm"}}},animation:{duration:2000}}}
+};
+const hechos=new Set(), ob=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id; if(e.isIntersecting&&!hechos.has(id)){hechos.add(id); new Chart(e.target,{...defs[id],options:{maintainAspectRatio:false,...defs[id].options}});}}),{threshold:.3});
+Object.keys(defs).forEach(k=>ob.observe($("#"+k)));
+$("#waffle").innerHTML=[...Array(78)].map((_,i)=>`<i style="background:${i<24?L:i<35?A:i<42?S:"#2a5b56"};transition-delay:${i*14}ms"></i>`).join("");
+$("#picto").innerHTML=[["🌿",10],["🌼",10],["🌳",5],["🍃",4],["🌾",3],["🪴",1]].flatMap(([e,n])=>Array(n).fill(e)).map((e,i)=>`<span style="transition-delay:${i*45}ms">${e}</span>`).join("");
+$("#areas").innerHTML=[["Meta de 2008",40,P],["Canje PUN 2021",15.84,A],["Reserva 2023",15.47,L],["Parque 2025",12,S]].map(([t,h,c])=>{const l=Math.sqrt(h)*44;return `<div style="width:${l}px;height:${l}px;background:${c}">${t}<br>${h.toLocaleString("es-AR")} ha</div>`}).join("");
+const m=[["Senderos de hormigón",3.325,L],["Puente mirador",2.025,A],["Mojones y carteles",1.766,S],["Sendero de madera",1.555,P],["Puestos de mirador",1.278,V]];
+$("#mosaico").innerHTML=`<div style="flex:${m[0][1]}"><span style="background:${m[0][2]}">${m[0][0]}<b>$ ${m[0][1].toLocaleString("es-AR")} M</b></span></div><div style="flex:${m[1][1]+m[2][1]}">${[1,2].map(i=>`<span style="background:${m[i][2]};flex:${m[i][1]}">${m[i][0]}<b>$ ${m[i][1].toLocaleString("es-AR")} M</b></span>`).join("")}</div><div style="flex:${m[3][1]+m[4][1]}">${[3,4].map(i=>`<span style="background:${m[i][2]};flex:${m[i][1]}">${m[i][0]}<b>$ ${m[i][1].toLocaleString("es-AR")} M</b></span>`).join("")}</div>`;
+function especies(o){ $("#esp").innerHTML=ESPECIES.filter(e=>!o||e.o.startsWith(o)).map(e=>`<article class="card spcard rev" data-sp="${e.s}"><div class="im"></div><div class="tx"><span class="chip o-${e.o.replace(/ /g,"-")}">${e.o}</span><h4 style="margin-top:8px">${e.n}</h4><i>${e.s}</i></div></article>`).join(""); revelar($("#esp")); $$("#esp .spcard").forEach(pintarEspecie); }
+$("#fsp").onclick=e=>{const b=e.target.closest("[data-o]"); if(!b)return; $$("#fsp .btn").forEach(x=>{x.classList.toggle("on",x===b);x.classList.toggle("s",x!==b)}); especies(b.dataset.o);};
+especies("");
+</script></body></html>

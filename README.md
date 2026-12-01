@@ -1,11 +1,15 @@
 # Reserva Urbana Natural «Las Dos Cañadas» — San Andrés de Giles
 
-Sitio estático con la línea de tiempo de la creación y la gestión de la Reserva: normativa, convenios, relevamientos científicos, proyectos, obras, imágenes, videos, documentos y estadística. Incluye el estado del Plan de Manejo (en proyecto).
+Sitio estático de varias páginas sobre la creación y la gestión de la Reserva.
 
-- `index.html`: página única.
-- `data.js`: hechos de la línea de tiempo, epígrafes, videos y documentos. Para sumar un hecho se agrega un objeto a `HECHOS`.
-- `img/`, `video/`, `docs/`: material del archivo, optimizado para web.
+- `index.html` — portada.
+- `tiempo.html` — línea de tiempo en escala logarítmica, del tiempo geológico a hoy, por carriles.
+- `mapa.html` — mapa con fotos de dron geolocalizadas, huella del relevamiento y temas.
+- `estadistica.html` — gráficos por tema y fichas de especies.
+- `plan.html` — Plan de Manejo (en proyecto) por capítulos, con las ordenanzas.
+- `documentos.html` y `visor.html` — documentos explicados, para hojear y descargar.
+- `imagenes.html` — series de imágenes y videos.
 
-Publicación: GitHub Pages, rama `main`, carpeta raíz.
+Datos: `data.js` (hechos, epígrafes), `data2.js` (tiempo profundo, especies, documentos), `geo.js` (posiciones GPS), `plan/chapters.js` (capítulos del plan). Bibliotecas incluidas en `assets/vendor`: Leaflet y Chart.js.
 
 Fuente: archivo de la Dirección de Planeamiento y Obras Particulares, Municipalidad de San Andrés de Giles.

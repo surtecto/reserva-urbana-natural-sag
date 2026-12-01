@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de Manejo · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pm{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:start}
+.indice{position:sticky;top:80px;padding:14px}
+.indice a{display:block;padding:9px 12px;border-radius:10px;color:var(--tenue);text-decoration:none;font-size:.9rem;transition:all .2s}
+.indice a:hover{background:rgba(246,241,223,.07);color:var(--crema)}
+.indice a.on{background:var(--lima);color:var(--noche);font-weight:700}
+.indice .g{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sol);padding:12px 12px 4px}
+#hoja{min-height:60vh;animation:entra .45s}
+#hoja h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:.5em}
+#hoja h3,#hoja .cuerpo h2{font-size:1.45rem;color:var(--lima);margin:1.5em 0 .5em}
+#hoja .cuerpo h3{font-size:1.15rem;color:var(--paja)}
+#hoja .cuerpo{max-width:78ch}
+#hoja .cuerpo img{border-radius:12px;margin:14px 0;cursor:zoom-in;max-height:520px}
+#hoja .cuerpo table{display:block;overflow-x:auto;margin:14px 0;font-size:.86rem}
+#hoja .cuerpo blockquote{border-left:3px solid var(--sol);margin:1em 0;padding:.2em 1em;color:var(--tenue)}
+.estado{display:inline-block;padding:6px 14px;border:1px solid var(--sol);color:var(--sol);border-radius:999px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.pasos .card b{font-family:var(--disp);font-size:1.5rem;color:var(--lima);display:block}
+.art{border-left:3px solid var(--verbena);padding:4px 0 4px 16px;margin:14px 0}
+.art b{color:var(--verbena)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+@media (max-width:900px){.pm{grid-template-columns:1fr}.indice{position:static;display:flex;overflow-x:auto;gap:4px}.indice .g{display:none}.indice a{white-space:nowrap}}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Plan de Manejo</div><h1>Un plan <em>en proyecto</em></h1>
+<p>La Ordenanza 2619/23 encarga al Consejo de Administración un plan elaborado con especialistas y consensuado con la comunidad. Esta es la versión de trabajo de julio de 2026, capítulo por capítulo.</p></div></header>
+<section style="padding-top:0"><div class="wrap pm"><nav class="card indice" id="indice"></nav><article id="hoja"></article></div></section>
+<script src="data.js"></script><script src="data2.js"></script><script src="plan/chapters.js"></script><script src="assets/site.js"></script>
+<script>
+const corto=t=>t.replace(/^CAPÍTULO ([IVX\-bis]+): /i,"").toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/ run$/," RUN");
+const num=t=>(t.match(/^CAPÍTULO ([IVX\-bis]+)/i)||[,""])[1];
+const FIJAS={
+ resumen:["Estado y pendientes",()=>`<span class="estado">En proyecto · no aprobado</span><h2 style="margin-top:14px">Dónde está el plan hoy</h2>
+  <div class="pasos">${[["2020","Índice de contenidos propuesto por Ana Bajcura"],["2024","Estudio de características físicas y primera versión"],["2025","Compilación de los capítulos del Consejo"],["2026","Versión revisada y ampliada"],["Falta","Inventario de campo, consenso y aprobación"]].map(p=>`<div class="card rev"><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>
+  <h3>Qué cambió la revisión de 2026</h3><ul><li>Corrige las precipitaciones: de 400–600 mm a unos 1.014 mm anuales.</li><li>Amplía el marco legal: Constitución, Ramsar, Convenio sobre Diversidad Biológica y Ley 27.621 de Educación Ambiental Integral.</li><li>Agrega tres capítulos: servicios ecosistémicos, restauración ecológica, y cambio climático y adaptación.</li><li>Convierte el cuadro de programas en un capítulo con indicadores.</li></ul>
+  <h3>Qué falta para aprobarlo</h3><ul><li>Confirmar en campo los listados de flora y fauna: el plan habla de especies «esperables».</li><li>Integrar el <a href="visor.html?d=2023-informe-final-unlu-flora">relevamiento de la UNLu</a>, que ya midió lo que el plan estima.</li><li>Cerrar el plano de zonificación y definir el cercado.</li><li>Unificar la numeración de ordenanzas y decretos citados.</li><li>Consenso con la comunidad de influencia y aprobación formal.</li></ul>
+  <h3>Problemas de manejo identificados</h3><table><tr><th>Problema</th><th>Impacto</th><th>Respuesta prevista</th></tr>${[["Presión urbana y expansión periurbana","Alto, crónico","Zona de amortiguación articulada con el Código y el Decreto-Ley 8912/77"],["Contaminación hídrica","—","Monitoreo estacional de calidad de agua y barreras vegetales filtrantes"],["Residuos y microbasurales","Medio, recurrente","Control de accesos, cartelería y campañas"],["Especies exóticas invasoras","Medio a alto","Control selectivo de acacia negra y ligustro; restauración activa"],["Riesgo de incendios","Alto","Cortafuegos y protocolo con bomberos"],["Déficit de infraestructura","Medio","Espacio operativo, comunicación y señalización"],["Falta de monitoreo sistemático","Medio, transversal","Programas con escuelas y voluntarios"],["Baja apropiación social","—","Educación ambiental integral y actividades guiadas"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>
+  <p style="margin-top:24px"><a class="btn" href="visor.html?d=2026-plan-de-manejo-version-revisada-en-proyecto">Abrir el documento completo</a></p>`],
+ ordenanzas:["Ordenanzas",()=>`<h2>Las normas que lo ordenan</h2><p style="color:var(--tenue);max-width:70ch">El plan no nace solo: dos ordenanzas lo mandan hacer y dicen quién lo aprueba.</p>
+  <h3>Ordenanza 92/21 · 14 de octubre de 2021</h3><p>Protección de las Reservas y Parques Urbanos Naturales. Promulgada por Decreto 2683 el 20 de octubre de 2021. En el plan y en la Ordenanza 2619/23 aparece citada como Nº 2418/21.</p>
+  ${[["Patrimonio","Incorpora las Reservas y Parques Urbanos Naturales del Código al registro del Patrimonio Cultural del Partido."],["Delimitación","Ordena delimitarlos y señalizarlos."],["Especies","Protege 33 especies vegetales nativas listadas en el Anexo I."],["Convenios","Autoriza convenios de cooperación con instituciones."],["Plan de manejo","Manda designar un equipo multidisciplinario para elaborarlo."],["Espacio público","Intima a retirar animales, alambrados y construcciones realizados en el espacio público."]].map(a=>`<div class="art"><b>${a[0]}.</b> ${a[1]}</div>`).join("")}
+  <p><a class="btn" href="visor.html?d=ordenanza-92-2021-y-decreto-2683">Leer la ordenanza</a></p>
+  <h3>Ordenanza 2619/23 · 27 de julio de 2023</h3><p>Reserva Urbana Natural y Consejo de Administración.</p>
+  ${[["Declaración","Declara la Reserva Urbana Natural sobre 15,47 ha de propiedad municipal, con categoría de manejo equiparable al Paisaje Protegido."],["Consejo","Crea un Consejo de Administración de nueve integrantes: tres del Ejecutivo, tres del Concejo y tres de organizaciones vecinales."],["Plan","Le encarga un plan de manejo participativo, consensuado con la comunidad de influencia (art. 4º)."],["Recursos","Establece un plan de acción anual con presupuesto y personal."]].map(a=>`<div class="art"><b>${a[0]}.</b> ${a[1]}</div>`).join("")}
+  <p><a class="btn" href="visor.html?d=ordenanza-2619-2023">Leer la ordenanza</a> <a class="btn s" href="visor.html?d=2024-reglamento-interno-consejo">Reglamento del Consejo</a></p>
+  <h3>Decretos reglamentarios de 2024</h3><p>El plan cita los Decretos 1121/2024 y 1957/2024; el Reglamento Interno cita el 2452/2024. La numeración está pendiente de verificación en el Digesto.</p>`]
+};
+const paginas=[["resumen",FIJAS.resumen[0],"Presentación"],["ordenanzas",FIJAS.ordenanzas[0],"Presentación"],...PLAN_CAP.map((c,i)=>["cap"+i,(num(c.t)?num(c.t)+" · ":"")+corto(c.t),i<9?"Contenido del plan":"Anexos"])];
+function ir(id){ const i=Math.max(0,paginas.findIndex(p=>p[0]===id)), p=paginas[i], h=$("#hoja");
+  if(FIJAS[p[0]]) h.innerHTML=FIJAS[p[0]][1]();
+  else { const c=PLAN_CAP[+p[0].slice(3)]; h.innerHTML=`<div class="kick">${num(c.t)?"Capítulo "+num(c.t):"Plan de Manejo"}</div><h2>${corto(c.t)}</h2><div class="cuerpo">${c.h}</div>`; $$(".cuerpo img",h).forEach(im=>{im.dataset.img=im.getAttribute("src");im.dataset.pie=corto(c.t);}); marcarEspecies($(".cuerpo",h)); }
+  h.insertAdjacentHTML("beforeend",`<div class="nav2">${i>0?`<a class="btn s" href="#${paginas[i-1][0]}">← ${paginas[i-1][1]}</a>`:"<span></span>"}${i<paginas.length-1?`<a class="btn" href="#${paginas[i+1][0]}">${paginas[i+1][1]} →</a>`:""}</div>`);
+  $$("#indice a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p[0])); h.style.animation="none"; h.offsetHeight; h.style.animation=""; revelar(h); }
+let g=""; $("#indice").innerHTML=paginas.map(p=>(p[2]!==g?(g=p[2],`<div class="g">${g}</div>`):"")+`<a href="#${p[0]}">${p[1]}</a>`).join("");
+window.addEventListener("hashchange",()=>{ir(location.hash.slice(1)); window.scrollTo({top:$("#hoja").offsetTop-90,behavior:"smooth"});});
+ir(location.hash.slice(1)||"resumen");
+</script></body></html>

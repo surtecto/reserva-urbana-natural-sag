@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos · Las Dos Cañadas</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tema{padding:26px 0 8px;border-top:1px solid var(--linea)}
+.tema h2{font-size:2.2rem}.tema h2 span{color:var(--sol);font-style:italic;font-weight:400}
+.doc{width:330px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.doc .hoja{height:230px;background:#f6f1df center top/cover;position:relative;transition:background-position 3s ease}
+.doc:hover .hoja{background-position:center bottom}
+.doc .hoja b{position:absolute;left:12px;top:12px;background:var(--noche);color:var(--lima);padding:4px 10px;border-radius:999px;font-size:.78rem}
+.doc .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.doc h3{font-size:1.25rem}
+.doc p{margin:0;font-size:.9rem;color:var(--tenue)}
+.doc .pie{margin-top:auto;display:flex;gap:8px;padding-top:8px}
+</style></head><body>
+<header class="cab"><div class="wrap"><div class="kick">Documentos</div><h1>Los papeles, <em>explicados</em></h1>
+<p>Once documentos en cuatro temas. Cada uno dice qué es y por qué importa; se abre en su propia página para hojearlo y se puede descargar.</p></div></header>
+<div class="wrap" id="temas"></div>
+<script src="data.js"></script><script src="data2.js"></script><script src="assets/site.js"></script>
+<script>
+$("#temas").innerHTML=TEMAS_DOC.map(t=>{ const ds=DOCUMENTOS.filter(d=>d.tema===t.id);
+  return `<section class="tema rev"><h2>${t.t} <span>${ds.length}</span></h2><p class="sub">${t.x}</p>${carrusel(ds.map(d=>`<a class="card doc" href="visor.html?d=${d.id}"><div class="hoja" style="background-image:url(thumbs/${d.id}/1.jpg)"><b>${d.a} · ${d.p} pág.</b></div><div class="tx"><h3>${d.t}</h3><p>${d.que}</p><p style="color:var(--crema)">${d.imp}</p><div class="pie"><span class="btn">Abrir</span></div></div></a>`))}</section>`; }).join("");
+revelar();
+</script></body></html>
