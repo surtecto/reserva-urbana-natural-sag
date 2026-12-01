@@ -7,8 +7,8 @@
 .idx a{text-decoration:none}
 .tema{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start;padding:44px 0;border-top:1px solid var(--linea);scroll-margin-top:120px}
 .tema h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:.15em 0 .4em}
-.tema .num{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1;color:var(--lima)}
-.tema .num small{font-size:.4em;color:var(--tenue);font-weight:400}
+.tema .num{font-family:var(--num);font-weight:700;letter-spacing:-.04em;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1;color:var(--lima)}
+.tema .num small{font-size:.36em;color:var(--tenue);font-weight:500;letter-spacing:0;margin-left:.15em}
 .tema p{color:var(--tenue);max-width:58ch}
 .tema p b{color:var(--crema)}
 .hechos{list-style:none;padding:0;margin:14px 0}
@@ -20,13 +20,14 @@
 .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px;margin-top:18px}
 .avgrid .spcard .im{height:118px}.avgrid .spcard .tx{padding:10px 12px}.avgrid .spcard h4{font-size:.98rem;line-height:1.2}.avgrid .spcard i{font-size:.78rem}
 .famtile{border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.famtile b{font-family:var(--disp);font-size:1.25rem;color:var(--c);line-height:1.1}.famtile span{font-size:.8rem;color:var(--tenue);margin-top:4px}.famtile em{font-style:normal;font-size:2rem;font-family:var(--disp);color:var(--c);opacity:.9}
+.famtile b{font-family:var(--disp);font-size:1.25rem;color:var(--c);line-height:1.1}.famtile span{font-size:.8rem;color:var(--tenue);margin-top:4px}.famtile em{font-style:normal;font-size:2rem;font-weight:700;font-family:var(--num);color:var(--c);opacity:.9}
+.fuera{margin-top:28px;border:1px solid var(--linea);border-radius:16px;padding:14px 18px}.fuera summary{cursor:pointer;font-weight:600}.fuera li{margin:8px 0;font-size:.92rem;color:var(--tenue)}.fuera li b{color:var(--crema)}
 .aviso{border-left:3px solid var(--sol);padding:6px 0 6px 14px;font-size:.9rem;color:var(--tenue);margin:14px 0}
 .topo text{font-family:var(--ui);fill:var(--crema)}
 .mapaimg{border-radius:14px;cursor:zoom-in;border:1px solid var(--linea)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
 .kpi div{padding:14px 16px}
-.kpi b{display:block;font-family:var(--disp);font-size:1.9rem;color:var(--lima);line-height:1.1}
+.kpi b{display:block;font-family:var(--num);font-weight:700;font-size:1.9rem;color:var(--lima);line-height:1.1}
 .kpi span{font-size:.84rem;color:var(--tenue)}
 .filtro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .filtro input{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--humedal);color:var(--crema);min-width:260px}
@@ -92,16 +93,17 @@
 <p class="fte">Los nombres y el origen son los que consigna el informe. Algunas entradas quedaron a nivel de género o de familia («Gramínea 2», «Compuesta 1») y no pueden compararse entre recorridos. Imágenes y descripciones: Wikipedia.</p></section>
 
 <article class="tema rev" id="fauna"><div><div class="kick">Fauna · aves</div><div class="num"><span id="n_av">0</span> <small>especies de aves</small></div><h2>Lo que vuela sobre la cañada</h2>
-<p>Un grupo de observadores, en una salida con <b>Aves Argentinas</b> a lo largo del arroyo de Giles, armó el listado de aves de la zona de San Andrés de Giles. Es el primer inventario de fauna con registro propio del lugar: hasta ahora el Plan de Manejo solo tenía especies «esperables».</p>
+<p>Un grupo de observadores, en una salida con <b>Aves Argentinas</b> a lo largo del arroyo de Giles, armó el listado de aves de la zona de San Andrés de Giles. Es el primer inventario de fauna con registro propio del lugar: hasta ahora el Plan de Manejo solo tenía especies «esperables». El listado original traía 125 especies; acá quedan las que tienen registros en Giles o en los partidos vecinos.</p>
 <div class="kpi" id="kpi_av"></div>
-<ul class="hechos" style="--c:#39c6d6"><li>Cerca de un tercio son aves acuáticas y de humedal: garzas, patos, gallaretas, chajá, cigüeñas. Dependen del cauce y del bajo inundable que la Reserva protege.</li><li>Las de pastizal (colorada, inambú, pecho colorado, misto, verdón, cachirla) son las más sensibles a la urbanización del borde.</li><li>Solo dos son introducidas: la paloma doméstica y el gorrión.</li><li>La <b>paloma antártica</b> es un registro excepcional para la zona: conviene documentarlo con foto y fecha.</li></ul>
-<div class="aviso">El documento no tiene fecha ni autores. Usa la nomenclatura de la guía «Aves Pampeanas»: algunos nombres científicos y órdenes cambiaron desde entonces. Aquí se corrigieron errores de tipeo y se agruparon bien las familias, sin cambiar las especies.</div>
-<div class="fte">Fuente: <a href="visor.html?d=listado-aves-san-andres-de-giles">«Listado de aves de la zona de San Andrés de Giles», salida con Aves Argentinas</a>. Registros complementarios del arroyo en <a href="https://www.ecoregistros.org/sheet/Vanellus-chilensis&idlugar=1999" target="_blank" rel="noopener">EcoRegistros</a>.</div></div>
+<ul class="hechos" style="--c:#39c6d6"><li>Cerca de un tercio son aves acuáticas y de humedal: garzas, patos, gallaretas, chajá, cigüeñas. Dependen del cauce y del bajo inundable que la Reserva protege.</li><li>Las de pastizal (colorada, inambú, pecho colorado, misto, verdón, cachirla) son las más sensibles a la urbanización del borde.</li><li>Solo dos son introducidas: la paloma doméstica y el gorrión.</li><li>Quince especies no tienen registros publicados en Giles pero sí en partidos vecinos. Están marcadas como «ocasional»: son las primeras a confirmar en el campo.</li></ul>
+<div class="aviso">El documento no tiene fecha ni autores y usa una nomenclatura anterior. Se corrigieron errores de tipeo y familias, y se contrastó cada especie con los registros de eBird del partido y de Luján, Mercedes, San Antonio de Areco, Exaltación de la Cruz, Suipacha y Carmen de Areco. Ocho especies sin registros en la zona o fuera de su área de distribución se quitaron: figuran más abajo con el motivo.</div>
+<div class="fte">Fuente: <a href="visor.html?d=listado-aves-san-andres-de-giles">«Listado de aves de la zona de San Andrés de Giles», salida con Aves Argentinas</a>. Contraste con <a href="https://ebird.org/region/AR-B-SG/bird-list?yr=all" target="_blank" rel="noopener">eBird, San Andrés de Giles</a> y partidos vecinos (consulta de diciembre de 2026). Registros del arroyo en <a href="https://www.ecoregistros.org/sheet/Vanellus-chilensis&idlugar=1999" target="_blank" rel="noopener">EcoRegistros</a>.</div></div>
 <div><div class="lienzo" style="height:330px"><canvas id="c_av_fam"></canvas></div><div class="grid g2" style="margin-top:16px"><div class="lienzo" style="height:240px"><canvas id="c_av_amb"></canvas></div><div class="lienzo" style="height:240px"><canvas id="c_av_ord"></canvas></div></div></div></article>
 
 <section id="aves" style="scroll-margin-top:120px"><h2 class="t rev">Las aves, una por una</h2><p class="sub rev">Tocá una tarjeta para ver la ficha. Las fotos vienen de Wikipedia y son ilustrativas: ninguna fue tomada en la Reserva.</p>
 <div class="filtro" id="fav"><input id="qa" type="search" placeholder="Buscar ave, familia o grupo…" aria-label="Buscar ave"><button class="btn on" data-a="">Todas</button><button class="btn s" data-a="acuática">Acuáticas y de humedal</button><button class="btn s" data-a="terrestre">Terrestres</button><span id="cuenta_av" class="fte" style="margin:0"></span></div>
-<div id="grupos_av" class="avgrid"></div></section>
+<div id="grupos_av" class="avgrid"></div>
+<details class="fuera"><summary>Quitadas del listado original (<span id="n_fuera"></span>)</summary><ul id="fuera"></ul></details></section>
 
 <article class="tema rev" id="otrafauna"><div><div class="kick">Otra fauna</div><div class="num">Sin inventario</div><h2>Anfibios, reptiles y mamíferos</h2>
 <p>Para el resto de la fauna sigue sin haber relevamiento de campo. El Plan de Manejo lista especies esperables a partir de fuentes secundarias. El espartillero enano, un ave de pastizal húmedo que el plan menciona, no aparece en el listado de aves: sería un buen objetivo para la próxima salida.</p>
@@ -156,7 +158,7 @@ const ordA={}; AVES.forEach(a=>ordA[a.o]=(ordA[a.o]||0)+1); const ordO=Object.en
 const ORD_ES={Passeriformes:"Pájaros (Passeriformes)",Ciconiiformes:"Garzas y cigüeñas",Anseriformes:"Patos y chajá",Falconiformes:"Rapaces diurnas",Charadriiformes:"Playeros y teros",Gruiformes:"Gallaretas y carau",Columbiformes:"Palomas",Strigiformes:"Lechuzas",Apodiformes:"Picaflores",Piciformes:"Carpinteros"};
 const FAM_ES={Tinamidae:"Inambúes",Phalacrocoracidae:"Biguás",Ardeidae:"Garzas",Ciconiidae:"Cigüeñas",Threskiornithidae:"Cuervillos y espátulas",Phoenicopteridae:"Flamencos",Anhimidae:"Chajás",Anatidae:"Patos, cisnes y sirirís",Accipitridae:"Gavilanes y milanos",Falconidae:"Halcones y caranchos",Aramidae:"Carau",Rallidae:"Gallinetas y gallaretas",Jacanidae:"Jacanas",Recurvirostridae:"Teros reales",Charadriidae:"Chorlos y teros",Scolopacidae:"Playeros",Chionidae:"Palomas antárticas",Laridae:"Gaviotas",Columbidae:"Palomas y torcazas",Psittacidae:"Loros",Cuculidae:"Cuclillos y pirinchos",Tytonidae:"Lechuzas de campanario",Strigidae:"Lechuzas y búhos",Caprimulgidae:"Atajacaminos",Trochilidae:"Picaflores",Alcedinidae:"Martines pescadores",Picidae:"Carpinteros",Dendrocolaptidae:"Trepadores",Furnariidae:"Horneros y afines",Tyrannidae:"Benteveos, monjitas y afines",Hirundinidae:"Golondrinas",Troglodytidae:"Ratonas",Motacillidae:"Cachirlas",Mimidae:"Calandrias",Turdidae:"Zorzales",Thraupidae:"Celestinos y fruteros",Emberizidae:"Chingolos, cardenales y semilleros",Fringillidae:"Cabecitas negras",Icteridae:"Tordos y pechos colorados",Passeridae:"Gorriones"};
 $("#n_av").dataset.cuenta=AVES.length; $("#n_av").classList.add("rev");
-$("#kpi_av").innerHTML=[[famAO.length,"familias"],[Object.keys(ordA).length,"órdenes"],[nAc,"acuáticas y de humedal"],[AVES.length-nAc,"terrestres"],[AVES.filter(a=>a.i).length,"introducidas"]].map(k=>`<div class="card"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+$("#kpi_av").innerHTML=[[famAO.length,"familias"],[Object.keys(ordA).length,"órdenes"],[nAc,"acuáticas y de humedal"],[AVES.length-nAc,"terrestres"],[AVES.filter(a=>a.r).length,"ocasionales, a confirmar"],[AVES.filter(a=>a.i).length,"introducidas"]].map(k=>`<div class="card"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 Object.assign(defs,{
  c_av_fam:{type:"bar",data:{labels:famAO.slice(0,12).map(f=>FAM_ES[f[0]]||f[0]),datasets:[{data:famAO.slice(0,12).map(f=>f[1]),backgroundColor:famAO.slice(0,12).map(f=>AVES.find(a=>a.f===f[0]).a==="acuática"?A:L),borderRadius:6}]},options:{indexAxis:"y",plugins:{legend:{display:false},title:{display:true,text:"Las doce familias con más especies (celeste: acuáticas)"}},animation:{duration:1600}}},
  c_av_amb:{type:"doughnut",data:{labels:["Acuáticas y de humedal","Terrestres"],datasets:[{data:[nAc,AVES.length-nAc],backgroundColor:[A,L],borderColor:"#081c1a",borderWidth:3}]},options:{cutout:"55%",plugins:{title:{display:true,text:"Ambiente"}},animation:{duration:1800}}},
@@ -166,11 +168,12 @@ Object.assign(defs,{
 let fa="";
 function aves(){ const q=$("#qa").value.toLowerCase(), v=AVES.filter(a=>(!fa||a.a===fa)&&(!q||(a.n+" "+a.s+" "+a.w+" "+a.f+" "+(FAM_ES[a.f]||"")).toLowerCase().includes(q)));
   $("#cuenta_av").textContent=v.length+" de "+AVES.length; const g={}; v.forEach(a=>(g[a.f]=g[a.f]||[]).push(a));
-  $("#grupos_av").innerHTML=Object.entries(g).map(([f,l])=>`<div class="famtile" style="--c:${l[0].a==="acuática"?"var(--agua)":"var(--lima)"}"><em>${l.length}</em><b>${FAM_ES[f]||f}</b><span>${f} · ${l[0].o}</span></div>`+l.map(a=>`<article class="card spcard" data-sp="${a.w}"><div class="im"></div><div class="tx"><h4>${a.n}${a.i?' <span class="chip o-exótica">introducida</span>':""}${a.r?' <span class="chip o-exótica">excepcional</span>':""}</h4><i>${a.s}</i></div></article>`).join("")).join("");
+  $("#grupos_av").innerHTML=Object.entries(g).map(([f,l])=>`<div class="famtile" style="--c:${l[0].a==="acuática"?"var(--agua)":"var(--lima)"}"><em>${l.length}</em><b>${FAM_ES[f]||f}</b><span>${f} · ${l[0].o}</span></div>`+l.map(a=>`<article class="card spcard" data-sp="${a.w}"><div class="im"></div><div class="tx"><h4>${a.n}${a.i?' <span class="chip o-exótica">introducida</span>':""}${a.r?' <span class="chip o-exótica">ocasional</span>':""}</h4><i>${a.s}</i></div></article>`).join("")).join("");
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pintarEspecie(e.target);io.unobserve(e.target);}}),{rootMargin:"200px"}); $$("#grupos_av .spcard").forEach(c=>io.observe(c)); }
 $("#qa").oninput=aves;
 $("#fav").onclick=e=>{const b=e.target.closest("[data-a]"); if(!b)return; fa=b.dataset.a; $$("#fav .btn").forEach(x=>{x.classList.toggle("on",x===b);x.classList.toggle("s",x!==b)}); aves();};
 aves();
+$("#n_fuera").textContent=AVES_FUERA.length; $("#fuera").innerHTML=AVES_FUERA.map(a=>`<li><b>${a.n}</b> <i>${a.s}</i>. ${a.m}</li>`).join("");
 $("#fau").innerHTML=ESPECIES.filter(e=>e.o==="fauna"&&!AVES.some(a=>a.s===e.s||a.w===e.s)).map(e=>`<article class="card spcard" data-sp="${e.s}"><div class="im" style="height:120px"></div><div class="tx"><h4>${e.n}</h4><i>${e.s}</i></div></article>`).join(""); $$("#fau .spcard").forEach(pintarEspecie);
 const m=[["Senderos de hormigón",3.325,L],["Puente mirador",2.025,A],["Mojones y carteles",1.766,S],["Sendero de madera",1.555,P],["Puestos de mirador",1.278,V]], cel=i=>`<span style="background:${m[i][2]};flex:${m[i][1]}">${m[i][0]}<b>$ ${m[i][1].toLocaleString("es-AR")} M</b></span>`;
 $("#mosaico").innerHTML=`<div style="flex:${m[0][1]}">${cel(0)}</div><div style="flex:${m[1][1]+m[2][1]}">${cel(1)+cel(2)}</div><div style="flex:${m[3][1]+m[4][1]}">${cel(3)+cel(4)}</div>`;

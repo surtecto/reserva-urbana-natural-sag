@@ -47,7 +47,7 @@ async function wiki(sci) {
 async function ficha(sci) {
   let e = (typeof ESPECIES !== "undefined" ? ESPECIES : []).find(x => x.s === sci); const u = (typeof UNLU !== "undefined" ? UNLU : []).find(x => x.s === sci);
   const av = (typeof AVES !== "undefined" ? AVES : []).find(x => x.w === sci || x.s === sci);
-  if (!e && av) e = { n: av.n, s: av.s, o: "fauna", g: "Ave · " + av.f, d: "Registrada en el listado de aves de la zona de San Andrés de Giles (salida con Aves Argentinas)." + (av.w !== av.s ? " En la nomenclatura actual: " + av.w + "." : "") + (av.i ? " Especie introducida." : "") + (av.r ? " Registro excepcional para la zona." : "") };
+  if (!e && av) e = { n: av.n, s: av.s, o: "fauna", g: "Ave · " + av.f, d: "Registrada en el listado de aves de la zona de San Andrés de Giles (salida con Aves Argentinas)." + (av.w !== av.s ? " En la nomenclatura actual: " + av.w + "." : "") + (av.i ? " Especie introducida." : "") + (av.r ? " Sin registros publicados en Giles; sí en " + av.v.map(c => (typeof PARTIDOS !== "undefined" ? PARTIDOS[c] : c)).join(", ") + " (eBird). Presencia ocasional, a confirmar." : "") };
   if (!e && u) e = { n: u.n || u.s, s: u.s, o: u.o.toLowerCase(), g: u.f, d: "" }; if (!e) e = { n: sci, s: sci, o: "", g: "", d: "" };
   if (av && !e.d.includes("listado de aves")) e = { ...e, d: (e.d ? e.d + " " : "") + "Figura en el listado de aves de la zona de San Andrés de Giles (salida con Aves Argentinas)." };
   if (u) e = { ...e, d: (e.d ? e.d + " " : "") + "Registrada por la UNLu en " + u.e.join(", ") + " de 2022 (" + u.f + ", " + u.o.toLowerCase() + ")." };

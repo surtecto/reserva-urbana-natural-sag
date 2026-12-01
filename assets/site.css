@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 :root{
   --noche:#081c1a; --humedal:#0e3532; --panel:#12423e; --lima:#c8f04a; --sol:#ff8a3c; --verbena:#b07cff; --agua:#39c6d6; --paja:#e9c46a; --crema:#f6f1df; --tenue:#c9dad3; --linea:rgba(246,241,223,.18);
-  --disp:"Fraunces",Georgia,serif; --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Newsreader",Georgia,serif; --num:"Inter Tight","Inter",system-ui,sans-serif; --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -84,8 +84,9 @@ footer b{color:var(--crema)}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
 th{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lima)}
+@media (max-width:900px){.nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.marca{width:100%}.tabs{width:100%;margin:0 -10px}.tabs a{padding:14px 12px}.tabs a::after{bottom:6px}}
 @media (max-width:760px){.car .fl{display:none}.foto{width:260px}.cab{padding:40px 0 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 
 h1,h2,h3,h4{font-variant-numeric:lining-nums}
-.num,.cifras b{font-variant-numeric:lining-nums tabular-nums}
+.num,.cifras b,.kpi b{font-family:var(--num);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em}
