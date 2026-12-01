@@ -55,6 +55,6 @@ function ir(id){ const i=Math.max(0,paginas.findIndex(p=>p[0]===id)), p=paginas[
   h.insertAdjacentHTML("beforeend",`<div class="nav2">${i>0?`<a class="btn s" href="#${paginas[i-1][0]}">← ${paginas[i-1][1]}</a>`:"<span></span>"}${i<paginas.length-1?`<a class="btn" href="#${paginas[i+1][0]}">${paginas[i+1][1]} →</a>`:""}</div>`);
   $$("#indice a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p[0])); h.style.animation="none"; h.offsetHeight; h.style.animation=""; revelar(h); }
 let g=""; $("#indice").innerHTML=paginas.map(p=>(p[2]!==g?(g=p[2],`<div class="g">${g}</div>`):"")+`<a href="#${p[0]}">${p[1]}</a>`).join("");
-window.addEventListener("hashchange",()=>{ir(location.hash.slice(1)); window.scrollTo({top:$("#hoja").offsetTop-90,behavior:"smooth"});});
+window.addEventListener("hashchange",()=>{ir(location.hash.slice(1)); window.scrollTo({top:$("#hoja").getBoundingClientRect().top+scrollY-90,behavior:"smooth"});});
 ir(location.hash.slice(1)||"resumen");
 </script></body></html>
