@@ -5,7 +5,7 @@ Sitio estático de varias páginas sobre la creación y la gestión de la Reserv
 - `index.html` — portada.
 - `tiempo.html` — línea de tiempo en escala logarítmica, del tiempo geológico a hoy, por carriles.
 - `mapa.html` — mapa con fotos de dron geolocalizadas, huella del relevamiento y temas.
-- `estadistica.html` — gráficos por tema y fichas de especies.
+- `datos.html` — datos de la Reserva: clima, suelo, cuenca, subsuelo, flora (listado completo de la UNLu en `unlu.js`), fauna y territorio, con fuentes.
 - `plan.html` — Plan de Manejo (en proyecto) por capítulos, con las ordenanzas.
 - `documentos.html` y `visor.html` — documentos explicados, para hojear y descargar.
 - `imagenes.html` — series de imágenes y videos.

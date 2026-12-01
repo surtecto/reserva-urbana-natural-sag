@@ -1,6 +1,6 @@
 // Navegación, animaciones, carruseles, visor de imágenes y fichas de especies.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const PAGINAS = [["index.html", "Inicio"], ["tiempo.html", "Línea de tiempo"], ["mapa.html", "Mapa"], ["estadistica.html", "Estadística"], ["plan.html", "Plan de Manejo"], ["documentos.html", "Documentos"], ["imagenes.html", "Imágenes y videos"]];
+const PAGINAS = [["index.html", "Inicio"], ["tiempo.html", "Línea de tiempo"], ["mapa.html", "Mapa"], ["datos.html", "Datos de la Reserva"], ["plan.html", "Plan de Manejo"], ["documentos.html", "Documentos"], ["imagenes.html", "Imágenes y videos"]];
 
 (function nav() {
   const aqui = (location.pathname.split("/").pop() || "index.html").replace("visor.html", "documentos.html");
@@ -45,7 +45,9 @@ async function wiki(sci) {
   return cacheWiki[sci] = r;
 }
 async function ficha(sci) {
-  const e = (typeof ESPECIES !== "undefined" ? ESPECIES : []).find(x => x.s === sci) || { n: sci, s: sci, o: "", g: "", d: "" };
+  let e = (typeof ESPECIES !== "undefined" ? ESPECIES : []).find(x => x.s === sci); const u = (typeof UNLU !== "undefined" ? UNLU : []).find(x => x.s === sci);
+  if (!e && u) e = { n: u.n || u.s, s: u.s, o: u.o.toLowerCase(), g: u.f, d: "" }; if (!e) e = { n: sci, s: sci, o: "", g: "", d: "" };
+  if (u) e = { ...e, d: (e.d ? e.d + " " : "") + "Registrada por la UNLu en " + u.e.join(", ") + " de 2022 (" + u.f + ", " + u.o.toLowerCase() + ")." };
   const f = $("#ficha"); $(".im", f).style.backgroundImage = ""; $(".tx", f).innerHTML = `<span class="chip o-${e.o.replace(/ /g, "-")}">${e.o} · ${e.g}</span><h4>${e.n}</h4><i>${e.s}</i><p>${e.d}</p><small>Buscando imagen…</small>`; f.classList.add("on");
   const w = await wiki(sci); if (w.img) $(".im", f).style.backgroundImage = `url(${w.img})`;
   $(".tx small", f).innerHTML = (w.txt ? w.txt.slice(0, 260) + (w.txt.length > 260 ? "… " : " ") : "") + (w.url ? `<a href="${w.url}" target="_blank" rel="noopener">Imagen y texto: Wikipedia</a>` : "Sin imagen disponible.");

@@ -38,11 +38,12 @@
 <div id="map"></div>
 </div></div></section>
 <script src="assets/vendor/leaflet.js"></script>
-<script src="data.js"></script><script src="data2.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
+<script src="data.js"></script><script src="data2.js"></script><script src="unlu.js"></script><script src="geo.js"></script><script src="assets/site.js"></script>
 <script>
 const map=L.map("map",{zoomControl:true,scrollWheelZoom:false}).setView([-34.4425,-59.4595],15);
 const FONDOS={"Satélite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imágenes © Esri y proveedores"}),
  "Calles":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+ "IGN Argenmap":L.tileLayer("https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG%3A3857@png/{z}/{x}/{-y}.png",{maxZoom:18,attribution:"© Instituto Geográfico Nacional"}),
  "Relieve":L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap, © OpenStreetMap"})};
 FONDOS["Satélite"].addTo(map);
 const COL={2020:"#e9c46a",2022:"#c8f04a",2023:"#39c6d6",2024:"#b07cff",2025:"#ff8a3c"};
@@ -64,6 +65,7 @@ const T=[
  {p:prom(de("2025")),e:"🪵",t:"Sendero y pasarela de madera",x:"Sendero perimetral construido y tramo elevado sobre el humedal.",i:["2024-sendero-plano","2024-sendero","2024-sendero-detalle","2025-dron-a"],v:"2025-03-sendero-a",h:"visor.html?d=2024-proyecto-sendero-madera"},
  {p:prom(de("2023")),e:"🌳",t:"Parque Urbano Natural",x:"Doce hectáreas con pastizales, puentes peatonales y centro de interpretación en proyecto.",i:["2023-pun-plano","2023-pun-render-a","2023-pun-render-b","2025-pun-plano","2023-360"],v:"2023-02-panoramica",h:"visor.html?d=2025-proyecto-parque-urbano-natural"},
  {p:prom(de("2024").slice(0,1)),e:"🗺️",t:"Borde urbano y proyecto de obras",x:"Miradores, mojones y cartelería del proyecto de 2023; calle nueva entre Reserva y Parque.",i:["2023-run-plano","2023-run-render-a","2023-run-render-b","2023-cartel-mapa","2023-estructura-vial"],h:"visor.html?d=2023-proyecto-run-obras"},
+ {p:[prom(de("2022"))[0]+.0016,prom(de("2022"))[1]-.0022],e:"💧",t:"Cuencas del arroyo de Giles",x:"Relieve del partido, cursos de agua y cuenca de aporte a la Reserva (SIG municipal). El arroyo de Giles es afluente del río Areco.",i:["cuencas-arroyo-giles-srtm","2025-cuencas","2024-dem","2024-perfil-long","2024-perfil-transv"],h:"datos.html#agua"},
  {p:[de("2020")[0].lat,de("2020")[0].lon],e:"📜",t:"La cañada histórica",x:"Cartografía de 1828 a 1884, foto aérea de 1984 y el arroyo rectificado.",i:["1828-carta-benoit","1862-plano-gonnet","1871-terreno-del-santo","1884-loteo","1984-aerea-2","2024-rectificacion"],h:"tiempo.html"}];
 const temas=L.layerGroup(T.map(t=>L.marker(t.p,{icon:L.divIcon({className:"",html:`<div class="tema">${t.e}</div>`,iconSize:[34,34]}),zIndexOffset:500}).bindPopup(`<b>${t.t}</b><br>${t.x}${mini(t.i)}${t.v?`<p style="margin:8px 0 0"><a href="#" data-video="video/${t.v}.mp4" data-pie="${t.t}">▶ Ver video</a></p>`:""}<p style="margin:8px 0 0"><a href="${t.h}">Abrir contenido →</a></p>`)));
 const CAPAS=[["Fotos geolocalizadas",fotos,"#ff8a3c"],["Temas y proyectos",temas,"#c8f04a"],["Huella del relevamiento 2022",huella,"#c8f04a"]];

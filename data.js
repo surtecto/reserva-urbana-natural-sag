@@ -237,6 +237,7 @@ const GALERIA = {
   "2025-dron-b": "Sendero y afluente, 20 de marzo de 2025",
   "2025-pun-plano": "Anteproyecto del Parque, 2025",
   "2025-cuencas": "Cuencas del arroyo de Giles (SRTM)",
+  "cuencas-arroyo-giles-srtm": "Cuencas del arroyo de Giles y cuenca de aporte a la Reserva, sobre modelo de elevación (SIG municipal)",
   "2026-sat": "Imagen satelital, 7 de septiembre de 2026"
 };
 
