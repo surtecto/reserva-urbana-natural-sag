@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva Urbana Natural «Las Dos Cañadas» · San Andrés de Giles</title>
+<meta name="description" content="Línea de tiempo, documentos, imágenes y estadísticas de la Reserva Urbana Natural de San Andrés de Giles: de la cañada de 1791 al Plan de Manejo en proyecto.">
+<style>
+:root{
+  --tierra:#2b2a22; --pasto:#6b7a3a; --paja:#c9a94e; --paja-cl:#efe4bf; --agua:#2f6f7a; --barro:#8a5a3c;
+  --papel:#f6f1e3; --tinta:#26251f; --gris:#6d6a5c; --linea:#d9d0b4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:var(--agua)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(43,42,34,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;padding-top:10px;padding-bottom:10px}
+nav b{color:var(--paja);font-family:var(--serif);font-size:1.05rem;margin-right:auto}
+nav a{color:#e9e2c8;text-decoration:none;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
+nav a:hover{color:var(--paja)}
+header.hero{position:relative;color:#fff;background:#3a3d24 url(img/2021-panoramica.jpg) center/cover no-repeat;min-height:74vh;display:flex;align-items:flex-end}
+header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,30,20,.15) 0%,rgba(30,30,20,.35) 45%,rgba(30,30,20,.9) 100%)}
+header.hero .wrap{position:relative;padding-bottom:54px;padding-top:120px;width:100%}
+.kicker{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paja)}
+header h1{font-size:clamp(2.3rem,6.2vw,4.8rem);margin:.25em 0 .2em;max-width:13ch}
+header p.lead{font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.4rem);max-width:46ch;margin:0;color:#f1ecd9}
+.estado{display:inline-block;margin-top:22px;padding:7px 14px;border:1px solid var(--paja);color:var(--paja);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+section{padding:72px 0}
+section h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:.5em}
+section .intro{max-width:66ch;color:#45433a;margin:0 0 34px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border-top:2px solid var(--tierra);border-left:1px solid var(--linea)}
+.cifra{padding:22px 20px 24px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.cifra b{display:block;font-family:var(--serif);font-size:2.5rem;line-height:1;color:var(--pasto)}
+.cifra span{display:block;margin-top:8px;font-size:.9rem;color:var(--gris)}
+/* línea de tiempo */
+#tiempo{background:#efe8d3}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filtros button{font:inherit;font-size:.85rem;padding:7px 14px;border:1px solid var(--tierra);background:transparent;color:var(--tierra);cursor:pointer;border-radius:999px}
+.filtros button[aria-pressed=true]{background:var(--tierra);color:var(--paja-cl)}
+.cuenta{font-size:.85rem;color:var(--gris);margin:0 0 30px}
+.etapa{margin:46px 0 8px;display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--tierra);padding-bottom:8px}
+.etapa h3{font-size:1.55rem}
+.etapa span{font-size:.85rem;letter-spacing:.1em;color:var(--barro);text-transform:uppercase}
+.hecho{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--linea)}
+.hecho .fecha{font-family:var(--serif);font-size:1.02rem;color:var(--barro);padding-top:3px}
+.hecho h4{font-family:var(--serif);font-size:1.3rem;margin:0 0 6px;line-height:1.25}
+.hecho p{margin:0 0 10px;max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff}
+.tag.leg{background:#5b4a86}.tag.jur{background:#8a5a3c}.tag.soc{background:#b5632e}.tag.amb{background:#5d7a2e}.tag.cie{background:#2f6f7a}.tag.obr{background:#70685a}.tag.ges{background:#9b8322}
+.src{font-size:.8rem;color:var(--gris)}
+.src a{font-weight:600}
+.tira{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tira button{padding:0;border:0;background:none;cursor:zoom-in}
+.tira img{height:104px;width:150px;object-fit:cover;border:1px solid var(--linea)}
+.tira .vid{position:relative}
+.tira .vid::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.6rem;background:rgba(0,0,0,.28)}
+/* estadísticas */
+.graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:34px}
+.panel{border-top:2px solid var(--tierra);padding-top:16px}
+.panel h3{font-size:1.2rem;margin-bottom:4px}
+.panel p.n{font-size:.84rem;color:var(--gris);margin:0 0 14px}
+.barra{display:grid;grid-template-columns:120px 1fr 70px;gap:10px;align-items:center;font-size:.86rem;margin:7px 0}
+.barra i{display:block;height:16px;background:var(--pasto)}
+.barra i.b{background:var(--paja)}.barra i.c{background:var(--agua)}.barra i.d{background:var(--barro)}
+.barra em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.apil{display:flex;height:18px;margin:6px 0 2px}
+.apil i{display:block;height:100%}
+.ley{font-size:.78rem;color:var(--gris)}
+/* plan */
+#plan{background:var(--tierra);color:#ece5cd}
+#plan h2,#plan h3{color:var(--paja)}
+#plan .intro{color:#d6cfb6}
+#plan a{color:var(--paja)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+.cols h3{font-size:1.2rem;margin-bottom:10px}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:10px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #55523f;vertical-align:top}
+th{font-weight:600;color:var(--paja);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+/* galería */
+.grilla{columns:4 220px;column-gap:10px}
+.grilla figure{margin:0 0 10px;break-inside:avoid;cursor:zoom-in}
+.grilla figcaption{font-size:.76rem;color:var(--gris);padding:4px 2px 0}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:44px}
+.videos video{width:100%;background:#000;aspect-ratio:16/9}
+.videos p{margin:6px 0 0;font-size:.88rem}
+.videos p span{color:var(--gris)}
+/* documentos */
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.docs h3{font-size:1.05rem;border-bottom:2px solid var(--tierra);padding-bottom:6px;margin-bottom:8px}
+.docs a{display:block;padding:10px 0;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
+.docs a b{display:block;color:var(--agua)}
+.docs a span{font-size:.84rem;color:var(--gris)}
+/* preguntas */
+#preguntas{background:#e4dcc0}
+.preg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 40px}
+.preg div{border-left:3px solid var(--barro);padding-left:16px}
+.preg h3{font-size:1.15rem;margin-bottom:6px}
+.preg p{margin:0;font-size:.95rem}
+footer{background:#1d1c17;color:#bdb69d;padding:44px 0;font-size:.86rem}
+footer h3{color:var(--paja);font-size:1rem;margin-bottom:8px}
+footer ul{margin:0;padding-left:18px}
+#luz{position:fixed;inset:0;background:rgba(20,20,15,.94);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#luz.on{display:flex}
+#luz img,#luz video{max-width:94vw;max-height:80vh}
+#luz p{color:#eee;margin:14px 0 0;text-align:center;max-width:80ch;font-size:.92rem}
+#luz button{position:absolute;top:14px;right:18px;font-size:1.8rem;background:none;border:0;color:#fff;cursor:pointer}
+@media (max-width:700px){.hecho{grid-template-columns:1fr;gap:4px}.barra{grid-template-columns:95px 1fr 60px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Las Dos Cañadas</b>
+<a href="#tiempo">Línea de tiempo</a><a href="#datos">Estadística</a><a href="#plan">Plan de Manejo</a><a href="#imagenes">Imágenes y videos</a><a href="#documentos">Documentos</a><a href="#preguntas">Preguntas abiertas</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="kicker">Reserva Urbana Natural · San Andrés de Giles · Provincia de Buenos Aires</div>
+<h1>Las Dos Cañadas</h1>
+<p class="lead">El pastizal es nuestro origen. Cómo una cañada que fue límite del pueblo durante dos siglos se convirtió en reserva, y cómo se la gestiona hoy.</p>
+<span class="estado">Plan de Manejo en proyecto</span>
+</div></header>
+
+<section id="resumen"><div class="wrap">
+<h2>Quince hectáreas de humedal y pastizal en el borde de la ciudad</h2>
+<p class="intro">La Reserva ocupa las tierras bajas donde un afluente, conocido como «Anchito García», se une al arroyo de Giles, entre el Parque Urbano Natural y el barrio Familia Propietaria. Conserva pastizal pampeano, un bosquecillo de talas y un humedal que amortigua las crecidas. Este sitio reúne el archivo de la Dirección de Planeamiento y Obras Particulares sobre su creación y su gestión.</p>
+<div class="cifras">
+<div class="cifra"><b>15,47 ha</b><span>superficie declarada por la Ordenanza 2619/23, de propiedad municipal</span></div>
+<div class="cifra"><b>2021</b><span>año de la primera ordenanza de protección (Nº 92/21)</span></div>
+<div class="cifra"><b>107</b><span>especies vegetales registradas por la UNLu en primavera de 2022</span></div>
+<div class="cifra"><b>9</b><span>integrantes del Consejo de Administración: Ejecutivo, Concejo y vecinos</span></div>
+<div class="cifra"><b>XVII</b><span>reuniones ordinarias del Consejo convocadas a octubre de 2025</span></div>
+</div>
+</div></section>
+
+<section id="tiempo"><div class="wrap">
+<h2>Línea de tiempo</h2>
+<p class="intro">Cada hecho indica su fuente. Los ejes permiten leer la historia por separado: lo que se legisló, lo que se acordó sobre la tierra, lo que hizo la comunidad, lo que se estudió y lo que se construyó.</p>
+<div class="filtros" id="filtros"></div>
+<p class="cuenta" id="cuenta"></p>
+<div id="hechos"></div>
+</div></section>
+
+<section id="datos"><div class="wrap">
+<h2>Estadística</h2>
+<p class="intro">Las cifras salen de los documentos del archivo; no son mediciones nuevas.</p>
+<div class="graf">
+<div class="panel"><h3>Especies vegetales por recorrido</h3><p class="n">UNLu, 2022. En primavera el texto del informe dice 54, pero la tabla y sus porcentajes corresponden a 107.</p>
+<div class="barra"><span>Invierno · 27 jun</span><i style="width:73%"></i><em>78</em></div>
+<div class="barra"><span>Primavera · 26 sep</span><i style="width:100%"></i><em>107</em></div>
+<div class="barra"><span>Fin de primavera · 16 nov</span><i style="width:77%"></i><em>82</em></div></div>
+<div class="panel"><h3>Nativas y exóticas</h3><p class="n">Proporción de especies nativas en cada recorrido.</p>
+<div class="apil"><i style="width:50%;background:var(--pasto)"></i><i style="width:50%;background:var(--paja)"></i></div><div class="ley">Invierno: 50 % nativas</div>
+<div class="apil"><i style="width:51.5%;background:var(--pasto)"></i><i style="width:48.5%;background:var(--paja)"></i></div><div class="ley">Primavera: 51,5 % nativas</div>
+<div class="apil"><i style="width:52.5%;background:var(--pasto)"></i><i style="width:47.5%;background:var(--paja)"></i></div><div class="ley">Fin de primavera: 52,5 % nativas</div></div>
+<div class="panel"><h3>Familias botánicas dominantes</h3><p class="n">Participación en el recorrido de invierno (78 especies, 30 familias).</p>
+<div class="barra"><span>Asteráceas</span><i class="c" style="width:100%"></i><em>30,8 %</em></div>
+<div class="barra"><span>Gramíneas</span><i class="c" style="width:46%"></i><em>14,1 %</em></div>
+<div class="barra"><span>Leguminosas</span><i class="c" style="width:29%"></i><em>9,0 %</em></div></div>
+<div class="panel"><h3>Especies nativas protegidas</h3><p class="n">Anexo I de la Ordenanza 92/21: 33 especies.</p>
+<div class="barra"><span>Arbustos</span><i style="width:100%"></i><em>10</em></div>
+<div class="barra"><span>Herbáceas</span><i style="width:100%"></i><em>10</em></div>
+<div class="barra"><span>Árboles</span><i style="width:50%"></i><em>5</em></div>
+<div class="barra"><span>Trepadoras</span><i style="width:40%"></i><em>4</em></div>
+<div class="barra"><span>Pastos</span><i style="width:30%"></i><em>3</em></div>
+<div class="barra"><span>Epífitas</span><i style="width:10%"></i><em>1</em></div></div>
+<div class="panel"><h3>Presupuesto de obras de 2023</h3><p class="n">Proyecto del 31 de mayo de 2023. Total: $ 9.949.000, a valores de esa fecha.</p>
+<div class="barra"><span>Senderos de hormigón</span><i class="d" style="width:100%"></i><em>$ 3,33 M</em></div>
+<div class="barra"><span>Puente mirador</span><i class="d" style="width:61%"></i><em>$ 2,03 M</em></div>
+<div class="barra"><span>Mojones y carteles</span><i class="d" style="width:53%"></i><em>$ 1,77 M</em></div>
+<div class="barra"><span>Sendero de madera</span><i class="d" style="width:47%"></i><em>$ 1,56 M</em></div>
+<div class="barra"><span>Puestos de mirador</span><i class="d" style="width:38%"></i><em>$ 1,28 M</em></div></div>
+<div class="panel"><h3>Espacio verde por habitante</h3><p class="n">Informe de 2010, área urbana, población del censo 2001. La OMS recomienda entre 10 y 15 m².</p>
+<div class="barra"><span>Mínimo OMS</span><i class="b" style="width:28%"></i><em>10 m²</em></div>
+<div class="barra"><span>Giles en 2010</span><i class="b" style="width:58%"></i><em>20,5 m²</em></div>
+<div class="barra"><span>Con Reserva y Paseo</span><i class="b" style="width:100%"></i><em>35,7 m²</em></div></div>
+<div class="panel"><h3>Superficies</h3><p class="n">Según cada documento.</p>
+<div class="barra"><span>Meta de 2008</span><i style="width:100%"></i><em>40 ha</em></div>
+<div class="barra"><span>Canje PUN 2021</span><i style="width:40%"></i><em>15,84 ha</em></div>
+<div class="barra"><span>Reserva 2023</span><i style="width:39%"></i><em>15,47 ha</em></div>
+<div class="barra"><span>Parque 2025</span><i style="width:30%"></i><em>12 ha</em></div>
+<div class="barra"><span>Segundo sector, plano 2023</span><i style="width:10%"></i><em>4,12 ha</em></div></div>
+<div class="panel"><h3>El archivo</h3><p class="n">Lo que se relevó para armar este sitio.</p>
+<div class="barra"><span>Fotos de dron 2022</span><i class="c" style="width:100%"></i><em>721</em></div>
+<div class="barra"><span>Fotos de campo 2008</span><i class="c" style="width:29%"></i><em>211</em></div>
+<div class="barra"><span>Imágenes publicadas</span><i class="c" style="width:11%"></i><em>79</em></div></div>
+</div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<div class="kicker">En proyecto · no aprobado</div>
+<h2>Plan de Manejo</h2>
+<p class="intro">La Ordenanza 2619/23 encarga al Consejo de Administración un plan de manejo elaborado con especialistas y consensuado con la comunidad. El Consejo lo redacta desde 2024. Aquí se resume la versión revisada de julio de 2026 y el informe de esa revisión.</p>
+<div class="cols">
+<div><h3>Cómo llegó hasta aquí</h3><ul>
+<li><b>Julio de 2020.</b> Índice de contenidos propuesto por Ana Bajcura.</li>
+<li><b>Septiembre de 2024.</b> Estudio de características físicas y primera versión.</li>
+<li><b>Diciembre de 2025.</b> Compilación de los capítulos del Consejo.</li>
+<li><b>Julio de 2026.</b> Versión revisada y ampliada, con documento comparado.</li>
+</ul></div>
+<div><h3>Qué cambió la revisión de 2026</h3><ul>
+<li>Corrige las precipitaciones: el texto decía 400–600 mm anuales, propios de un clima semiárido; el dato local es de unos 1.014 mm.</li>
+<li>Amplía el marco legal con la Constitución, Ramsar, el Convenio sobre Diversidad Biológica y la Ley 27.621 de Educación Ambiental Integral.</li>
+<li>Agrega tres capítulos: servicios ecosistémicos, plan de restauración ecológica, y cambio climático y adaptación.</li>
+<li>Convierte el cuadro de programas en un capítulo propio, con indicadores.</li>
+</ul></div>
+<div><h3>Qué falta para aprobarlo</h3><ul>
+<li>Confirmar en campo los listados de flora y fauna: el plan habla todavía de especies «esperables».</li>
+<li>Integrar el relevamiento de la UNLu, que ya midió lo que el plan estima.</li>
+<li>Cerrar el plano de zonificación y definir el cercado.</li>
+<li>Unificar la numeración de ordenanzas y decretos citados.</li>
+<li>Consenso con la comunidad de influencia y aprobación formal.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:44px">Problemas de manejo identificados</h3>
+<table><tr><th>Problema</th><th>Impacto</th><th>Respuesta prevista</th></tr>
+<tr><td>Presión urbana y expansión periurbana</td><td>Alto, crónico</td><td>Zona de amortiguación articulada con el Código y el Decreto-Ley 8912/77</td></tr>
+<tr><td>Contaminación hídrica</td><td>—</td><td>Monitoreo estacional de calidad de agua y barreras vegetales filtrantes</td></tr>
+<tr><td>Residuos y microbasurales</td><td>Medio, recurrente</td><td>Control de accesos, cartelería y campañas</td></tr>
+<tr><td>Especies exóticas invasoras</td><td>Medio a alto</td><td>Control selectivo de acacia negra y ligustro; restauración activa</td></tr>
+<tr><td>Riesgo de incendios</td><td>Alto</td><td>Cortafuegos y protocolo con bomberos</td></tr>
+<tr><td>Déficit de infraestructura</td><td>Medio</td><td>Espacio operativo, comunicación y señalización</td></tr>
+<tr><td>Falta de monitoreo sistemático</td><td>Medio, transversal</td><td>Programas con escuelas y voluntarios</td></tr>
+<tr><td>Baja apropiación social</td><td>—</td><td>Educación ambiental integral y actividades guiadas</td></tr></table>
+<h3 style="margin-top:44px">Zonificación y programas</h3>
+<div class="cols" style="margin-top:12px">
+<div><ul>
+<li><b>Zona intangible.</b> Máxima protección; sólo vigilancia, manejo esencial e investigación de bajo impacto.</li>
+<li><b>Zona de uso extensivo.</b> Acceso público con senderos y miradores de bajo impacto.</li>
+<li><b>Zona de recuperación.</b> Bosquecillos donde se controlan las exóticas para que prevalezcan las nativas.</li>
+<li><b>Zona de amortiguación.</b> Transición con el tejido urbano.</li>
+</ul></div>
+<div><ul>
+<li><b>Operaciones.</b> Legal y administrativo; obras y mantenimiento; control y fiscalización.</li>
+<li><b>Uso público.</b> Recreación y turismo; educación ambiental.</li>
+<li><b>Manejo de recursos naturales.</b> Restauración de pastizal, talar y humedal; investigación y monitoreo.</li>
+<li><b>Gestión institucional.</b> Consejo, financiamiento y articulación.</li>
+</ul></div>
+<div><p style="margin-top:0">Infraestructura existente: sendero principal de hormigón, pasarelas de madera, cartelería, cercado parcial y mobiliario básico. Planificada: Centro de Interpretación Ambiental, miradores de aves, garita operativa y vivero de nativas.</p>
+<p><a href="docs/2026-plan-de-manejo-version-revisada-en-proyecto.pdf">Descargar la versión revisada (PDF, documento de trabajo)</a></p></div>
+</div>
+</div></section>
+
+<section id="imagenes"><div class="wrap">
+<h2>Imágenes y videos</h2>
+<p class="intro">Cartografía histórica, fotografías de campo, vuelos de dron, planos y proyectos. No se publican los registros donde aparecen estudiantes.</p>
+<div class="videos" id="videos"></div>
+<div class="grilla" id="grilla"></div>
+</div></section>
+
+<section id="documentos" style="background:#efe8d3"><div class="wrap">
+<h2>Documentos</h2>
+<p class="intro">Normas, informes y proyectos para descargar.</p>
+<div class="docs" id="docs"></div>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+<h2>Preguntas abiertas</h2>
+<p class="intro">El archivo también muestra lo que todavía no está resuelto.</p>
+<div class="preg">
+<div><h3>¿Reserva o paisaje protegido?</h3><p>La ordenanza la equipara al Paisaje Protegido de la Ley 12.704, figura que en la práctica la Legislatura declara por ley para cada área. El plan propone consolidarla bajo la Ley 10.907. Mientras tanto la protección es municipal: ¿alcanza frente a las obras hidráulicas sobre el arroyo?</p></div>
+<div><h3>¿Qué se conserva: un origen o un resultado?</h3><p>La mitad de las especies relevadas son exóticas y el arroyo fue rectificado. El pastizal sobrevivió porque las tierras bajas no servían para otra cosa. ¿Se restaura un paisaje anterior, o se cuida el que la historia dejó?</p></div>
+<div><h3>¿La reserva depende de la urbanización?</h3><p>La tierra llegó al Municipio por convenios que habilitaron loteos en sus bordes. El mismo mecanismo que la creó es la primera presión que el plan identifica. ¿Dónde termina el canje?</p></div>
+<div><h3>¿Quién habla por la comunidad?</h3><p>Tres de los nueve lugares del Consejo son para organizaciones vecinales. El plan reconoce «baja apropiación social». ¿Cómo se consensúa un plan con una comunidad que todavía no lo siente propio?</p></div>
+<div><h3>¿Sendero o cerco?</h3><p>El proyecto de 2023 dejó el cercado para el plan de manejo y propuso mojones como límite provisorio. Abrir invita a conocer y expone al daño; cerrar protege y aleja.</p></div>
+<div><h3>¿Con qué presupuesto?</h3><p>La ordenanza manda asignar cada año un plan de acción con presupuesto y personal. En las carpetas relevadas no figura ninguno. Sin esa partida, los programas del plan no tienen con qué ejecutarse.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h3>Fuentes</h3><p>Archivo de la Dirección de Planeamiento y Obras Particulares de la Municipalidad de San Andrés de Giles: expedientes, notas, planos, relevamientos y registros de 2007 a 2026. Informe florístico de la Universidad Nacional de Luján. Documentos del Consejo de Administración de la Reserva.</p></div>
+<div><h3>Datos a verificar</h3><ul>
+<li>La primera ordenanza aparece como Nº 92/21 en el texto sancionado y como Nº 2418/21 en la Ordenanza 2619/23 y en el Plan.</li>
+<li>Los decretos reglamentarios de 2024 se citan con números distintos según el documento.</li>
+<li>El plano de rectificación del arroyo no tiene fecha visible.</li>
+<li>Algunas fechas se tomaron de la fecha de los archivos.</li>
+</ul></div>
+<div><h3>Sobre este sitio</h3><p>Compilación documental de la Dirección de Planeamiento y Obras Particulares, diciembre de 2026. El Plan de Manejo publicado es un documento de trabajo y no tiene aprobación del Consejo ni del Concejo Deliberante.</p></div>
+</div>
+</div></footer>
+
+<div id="luz" role="dialog" aria-modal="true"><button aria-label="Cerrar">×</button><div id="luzc"></div><p id="luzt"></p></div>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+let eje="todos";
+function pintarFiltros(){
+  const f=$("#filtros"); f.innerHTML="";
+  [["todos","Todos"],...Object.entries(EJES)].forEach(([k,v])=>{
+    const b=document.createElement("button"); b.textContent=v; b.setAttribute("aria-pressed",k===eje);
+    b.onclick=()=>{eje=k;pintarFiltros();pintarHechos();}; f.appendChild(b);
+  });
+}
+function pintarHechos(){
+  const c=$("#hechos"); c.innerHTML=""; let n=0;
+  ETAPAS.forEach(et=>{
+    const hs=HECHOS.filter(h=>h.e===et.id&&(eje==="todos"||h.ejes.includes(eje)));
+    if(!hs.length)return;
+    const d=document.createElement("div"); d.className="etapa"; d.innerHTML=`<h3>${et.t}</h3><span>${et.r}</span>`; c.appendChild(d);
+    hs.forEach(h=>{ n++;
+      const a=document.createElement("article"); a.className="hecho";
+      const tags=h.ejes.map(k=>`<span class="tag ${k}">${EJES[k]}</span>`).join("");
+      let tira="";
+      if(h.img||h.video){
+        tira='<div class="tira">'+(h.video?`<button class="vid" data-v="${h.video}"><img loading="lazy" src="video/${h.video}.jpg" alt="Video"></button>`:"")+
+        (h.img||[]).map(i=>`<button data-i="${i}"><img loading="lazy" src="img/${i}.jpg" alt="${GALERIA[i]||""}"></button>`).join("")+"</div>";
+      }
+      const doc=h.doc?` · <a href="docs/${h.doc}">Ver documento</a>`:"";
+      a.innerHTML=`<div class="fecha">${h.f}</div><div><h4>${h.t}</h4><div class="tags">${tags}</div><p>${h.x}</p>${tira}<div class="src">Fuente: ${h.src}${doc}</div></div>`;
+      c.appendChild(a);
+    });
+  });
+  $("#cuenta").textContent=n+" hechos"+(eje==="todos"?"":" en el eje «"+EJES[eje]+"»");
+}
+function abrir(html,t){ $("#luzc").innerHTML=html; $("#luzt").textContent=t||""; $("#luz").classList.add("on"); }
+function cerrar(){ $("#luz").classList.remove("on"); $("#luzc").innerHTML=""; }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-i],[data-v]");
+  if(b){ if(b.dataset.i) abrir(`<img src="img/${b.dataset.i}.jpg" alt="">`,GALERIA[b.dataset.i]);
+         else { const v=VIDEOS.find(x=>x.id===b.dataset.v); abrir(`<video src="video/${b.dataset.v}.mp4" controls autoplay muted playsinline></video>`,v?v.t+" · "+v.f:""); } return; }
+  if(e.target.closest("#luz button")||e.target.id==="luz") cerrar();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") cerrar(); });
+$("#videos").innerHTML=VIDEOS.map(v=>`<div><video controls preload="none" poster="video/${v.id}.jpg" src="video/${v.id}.mp4" muted playsinline></video><p><b>${v.t}</b><br><span>${v.f}</span></p></div>`).join("");
+$("#grilla").innerHTML=Object.entries(GALERIA).map(([k,v])=>`<figure data-i="${k}"><img loading="lazy" src="img/${k}.jpg" alt="${v}"><figcaption>${v}</figcaption></figure>`).join("");
+$("#docs").innerHTML=DOCS.map(g=>`<div><h3>${g.g}</h3>${g.items.map(i=>`<a href="docs/${i[0]}"><b>${i[1]}</b><span>${i[2]}</span></a>`).join("")}</div>`).join("");
+pintarFiltros(); pintarHechos();
+</script>
+</body>
+</html>
