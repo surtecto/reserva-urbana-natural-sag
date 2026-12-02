@@ -12,4 +12,7 @@ Sitio estático de varias páginas sobre la creación y la gestión de la Reserv
 
 Datos: `data.js` (hechos, epígrafes), `data2.js` (tiempo profundo, especies, documentos), `geo.js` (posiciones GPS), `plan/chapters.js` (capítulos del plan). Bibliotecas incluidas en `assets/vendor`: Leaflet y Chart.js.
 
-Fuente: archivo de la Dirección de Planeamiento y Obras Particulares, Municipalidad de San Andrés de Giles.
+Compilación documental del Consejo de Administración de la Reserva Urbana Natural, San Andrés de Giles.
+Realizado por Juan Patricio Addesso.
+
+Fuentes: documentos del Consejo de Administración, de la Dirección de Ambiente y del archivo de la Dirección de Planeamiento y Obras Particulares, Municipalidad de San Andrés de Giles.

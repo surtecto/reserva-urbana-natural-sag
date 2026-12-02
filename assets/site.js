@@ -8,7 +8,7 @@ const PAGINAS = [["index.html", "Inicio"], ["tiempo.html", "Línea de tiempo"], 
   n.innerHTML = `<div class="wrap"><a class="marca" href="index.html"><img src="assets/icono.svg" alt="" width="30" height="30">Las Dos Cañadas</a><div class="tabs">${PAGINAS.map(([h, t]) => `<a href="${h}" class="${h === aqui ? "on" : ""}">${t}</a>`).join("")}</div></div>`;
   document.body.prepend(n);
   const f = document.createElement("footer");
-  f.innerHTML = `<div class="wrap"><b>Reserva Urbana Natural «Las Dos Cañadas»</b> · San Andrés de Giles, Provincia de Buenos Aires.<br>Compilación documental de la Dirección de Planeamiento y Obras Particulares, diciembre de 2026. El Plan de Manejo es un documento de trabajo sin aprobación. Datos a verificar: numeración de la Ordenanza 92/21 (citada también como 2418/21) y de los decretos reglamentarios de 2024.</div>`;
+  f.innerHTML = `<div class="wrap"><b>Reserva Urbana Natural «Las Dos Cañadas»</b> · San Andrés de Giles, Provincia de Buenos Aires.<br>Compilación documental del Consejo de Administración de la Reserva Urbana Natural. Realizado por Juan Patricio Addesso, diciembre de 2026. El Plan de Manejo es un documento de trabajo sin aprobación. Datos a verificar: numeración de la Ordenanza 92/21 (citada también como 2418/21) y de los decretos reglamentarios de 2024.</div>`;
   document.body.append(f);
   document.body.insertAdjacentHTML("beforeend", `<div id="luz"><button class="x" aria-label="Cerrar">×</button><div id="luzc"></div><p id="luzt"></p></div><aside id="ficha"><button aria-label="Cerrar">×</button><div class="im"></div><div class="tx"></div></aside>`);
 })();
