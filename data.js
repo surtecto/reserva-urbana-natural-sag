@@ -71,9 +71,6 @@ const HECHOS = [
   { e: "espera", y: 2019, f: "2019", t: "Registro del Patrimonio Cultural",
     x: "La Ordenanza 2182/19 crea los registros específicos del Patrimonio Cultural del Partido, a los que dos años después se incorporarán la Reserva y el Parque.",
     ejes: ["leg"], src: "Citada en el art. 1º de la Ordenanza 92/21" },
-  { e: "espera", y: 2020.56, f: "23 de julio de 2020", t: "Primer índice para un plan de manejo",
-    x: "Ana Bajcura entrega «Contenido para el armado de un plan de manejo en Reserva Natural Urbana»: categorías de la Ley 10.907, análisis del sitio, diagnóstico y una zonificación tipo (intangible, uso extensivo, uso intensivo, uso especial, recuperación y amortiguación).",
-    ejes: ["cie", "ges"], img: ["2020-foto"], doc: "2020-contenidos-plan-de-manejo-bajcura.pdf", src: "Documento fechado 23-07-2020; fotos de campo del 31-07-2020" },
 
   // ---------- CREACIÓN
   { e: "creacion", y: 2021.35, f: "Abril – mayo de 2021", t: "El convenio urbanístico que destraba la tierra",
@@ -256,8 +253,7 @@ const DOCS = [
     ["ley-10907-reservas-naturales-pba.pdf", "Ley provincial 10.907", "Reservas y parques naturales de la Provincia de Buenos Aires."]
   ]},
   { g: "Ciencia", items: [
-    ["2023-informe-final-unlu-flora.pdf", "Relevamiento florístico (UNLu)", "Informe final, junio de 2023."],
-    ["2020-contenidos-plan-de-manejo-bajcura.pdf", "Contenidos para un plan de manejo", "Ana Bajcura, 23 de julio de 2020."]
+    ["2023-informe-final-unlu-flora.pdf", "Relevamiento florístico (UNLu)", "Informe final, junio de 2023."]
   ]},
   { g: "Proyecto y obras", items: [
     ["2008-creacion-del-parque-y-orillas.pdf", "Creación del Parque y orillas", "Intenciones de proyecto, 15 de octubre de 2008."],
