@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="alternate icon" href="favicon.ico"><link rel="apple-touch-icon" href="assets/icono-180.png"><meta name="author" content="Juan Patricio Addesso"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentos · Las Dos Cañadas</title>
-<link rel="stylesheet" href="assets/site.css?v=20261202c">
+<link rel="stylesheet" href="assets/site.css?v=20261202e">
 <style>
 .tema{padding:26px 0 8px;border-top:1px solid var(--linea)}
 .tema h2{font-size:2.2rem}.tema h2 span{color:var(--sol);font-style:italic;font-weight:400}
@@ -17,7 +17,7 @@
 <header class="cab"><div class="wrap"><div class="kick">Documentos</div><h1>Los papeles, <em>explicados</em></h1>
 <p>Once documentos en cuatro temas. Cada uno dice qué es y por qué importa; se abre en su propia página para hojearlo y se puede descargar.</p></div></header>
 <div class="wrap" id="temas"></div>
-<script src="data.js?v=20261202c"></script><script src="data2.js?v=20261202c"></script><script src="unlu.js?v=20261202c"></script><script src="aves.js?v=20261202c"></script><script src="assets/site.js?v=20261202c"></script>
+<script src="data.js?v=20261202e"></script><script src="data2.js?v=20261202e"></script><script src="unlu.js?v=20261202e"></script><script src="aves.js?v=20261202e"></script><script src="assets/site.js?v=20261202e"></script>
 <script>
 $("#temas").innerHTML=TEMAS_DOC.map(t=>{ const ds=DOCUMENTOS.filter(d=>d.tema===t.id);
   return `<section class="tema rev"><h2>${t.t} <span>${ds.length}</span></h2><p class="sub">${t.x}</p>${carrusel(ds.map(d=>`<a class="card doc" href="visor.html?d=${d.id}"><div class="hoja" style="background-image:url(thumbs/${d.id}/1.jpg)"><b>${d.a} · ${d.p} pág.</b></div><div class="tx"><h3>${d.t}</h3><p>${d.que}</p><p style="color:var(--crema)">${d.imp}</p><div class="pie"><span class="btn">Abrir</span></div></div></a>`))}</section>`; }).join("");

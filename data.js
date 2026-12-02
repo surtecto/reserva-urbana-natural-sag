@@ -23,7 +23,7 @@ const ETAPAS = [
 const HECHOS = [
   // ---------- ORIGEN
   { e: "origen", y: 1791.77, f: "8 de octubre de 1791", t: "El pueblo se mide desde la cañada",
-    x: "El acta de donación de las tierras toma la Cañada de Giles como referencia: desde un mojón sobre el camino de Mendoza se miden «Cañada de Giles arriba las seiscientas varas». El curso de agua nace como límite legal y, con el tiempo, se vuelve barrera natural del crecimiento urbano y de la vida social.",
+    x: "El acta de donación de las tierras toma la Cañada de Giles como referencia: desde un mojón sobre el camino de Mendoza se miden «Cañada de Giles arriba las seiscientas varas». El curso de agua nace como límite legal y, con el tiempo, se vuelve barrera natural del crecimiento urbano y de la vida social. La mensura se presenta como fundación; la cuadrícula no ordenó un vacío, sino un territorio que ya tenía más de dos mil años de ocupación.",
     ejes: ["jur", "soc"], src: "Acta citada en «Creación del Parque y orillas» (2008) y en los proyectos de 2023 y 2025" },
   { e: "origen", y: 1828, y2: 1884, f: "1828 – 1884", t: "La cañada en la cartografía histórica",
     x: "La Carta Geográfica de Benoit (1828), el plano de Gonnet (1862), el «Terreno del Santo» mensurado por Schuster (1871) y el loteo de 1884 muestran cómo el trazado del pueblo se apoya en el curso de agua y deja libres sus tierras bajas.",
