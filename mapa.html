@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="alternate icon" href="favicon.ico"><link rel="apple-touch-icon" href="assets/icono-180.png"><meta name="author" content="Juan Patricio Addesso"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa · Las Dos Cañadas</title>
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261202b">
 <style>
 .mapa{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
 #map{height:74vh;min-height:520px;border-radius:18px;border:1px solid var(--linea);background:var(--humedal)}
@@ -38,7 +38,7 @@
 <div id="map"></div>
 </div></div></section>
 <script src="assets/vendor/leaflet.js"></script>
-<script src="data.js?v=20261202"></script><script src="data2.js?v=20261202"></script><script src="unlu.js?v=20261202"></script><script src="aves.js?v=20261202"></script><script src="geo.js?v=20261202"></script><script src="assets/site.js?v=20261202"></script>
+<script src="data.js?v=20261202b"></script><script src="data2.js?v=20261202b"></script><script src="unlu.js?v=20261202b"></script><script src="aves.js?v=20261202b"></script><script src="geo.js?v=20261202b"></script><script src="assets/site.js?v=20261202b"></script>
 <script>
 const map=L.map("map",{zoomControl:true,scrollWheelZoom:false}).setView([-34.4425,-59.4595],15);
 const FONDOS={"Satélite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imágenes © Esri y proveedores"}),

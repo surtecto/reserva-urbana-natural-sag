@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="alternate icon" href="favicon.ico"><link rel="apple-touch-icon" href="assets/icono-180.png"><meta name="author" content="Juan Patricio Addesso"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documento · Las Dos Cañadas</title>
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261202b">
 <style>
 .vis{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
 .vis aside{position:sticky;top:84px}
@@ -16,7 +16,7 @@ iframe{width:100%;height:82vh;border:1px solid var(--linea);border-radius:14px;b
 @media (max-width:980px){.vis{grid-template-columns:1fr}.vis aside{position:static}}
 </style></head><body>
 <section><div class="wrap vis"><aside id="info"></aside><div id="cuerpo"></div></div></section>
-<script src="data.js?v=20261202"></script><script src="data2.js?v=20261202"></script><script src="unlu.js?v=20261202"></script><script src="aves.js?v=20261202"></script><script src="assets/site.js?v=20261202"></script>
+<script src="data.js?v=20261202b"></script><script src="data2.js?v=20261202b"></script><script src="unlu.js?v=20261202b"></script><script src="aves.js?v=20261202b"></script><script src="assets/site.js?v=20261202b"></script>
 <script>
 const id=new URLSearchParams(location.search).get("d"), d=DOCUMENTOS.find(x=>x.id===id)||DOCUMENTOS[0], t=TEMAS_DOC.find(x=>x.id===d.tema), pdf=`docs/${d.id}.pdf`;
 document.title=d.t+" · Las Dos Cañadas";
