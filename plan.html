@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><link rel="icon" href="assets/icono.svg" type="image/svg+xml"><link rel="alternate icon" href="favicon.ico"><link rel="apple-touch-icon" href="assets/icono-180.png"><meta name="author" content="Juan Patricio Addesso"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan de Manejo · Las Dos Cañadas</title>
-<link rel="stylesheet" href="assets/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/site.css?v=20261202c">
 <style>
 .pm{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:start}
 .indice{position:sticky;top:80px;padding:14px}
@@ -28,7 +28,7 @@
 <header class="cab"><div class="wrap"><div class="kick">Plan de Manejo</div><h1>Un plan <em>en proyecto</em></h1>
 <p>La Ordenanza 2619/23 encarga al Consejo de Administración un plan elaborado con especialistas y consensuado con la comunidad. Esta es la versión de trabajo de julio de 2026, capítulo por capítulo.</p></div></header>
 <section style="padding-top:0"><div class="wrap pm"><nav class="card indice" id="indice"></nav><article id="hoja"></article></div></section>
-<script src="data.js?v=20261202b"></script><script src="data2.js?v=20261202b"></script><script src="unlu.js?v=20261202b"></script><script src="aves.js?v=20261202b"></script><script src="plan/chapters.js?v=20261202b"></script><script src="assets/site.js?v=20261202b"></script>
+<script src="data.js?v=20261202c"></script><script src="data2.js?v=20261202c"></script><script src="unlu.js?v=20261202c"></script><script src="aves.js?v=20261202c"></script><script src="plan/chapters.js?v=20261202c"></script><script src="assets/site.js?v=20261202c"></script>
 <script>
 const corto=t=>t.replace(/^CAPÍTULO ([IVX\-bis]+): /i,"").toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/ run$/," RUN");
 const num=t=>(t.match(/^CAPÍTULO ([IVX\-bis]+)/i)||[,""])[1];
@@ -44,7 +44,7 @@ const FIJAS={
   ${[["Patrimonio","Incorpora las Reservas y Parques Urbanos Naturales del Código al registro del Patrimonio Cultural del Partido."],["Delimitación","Ordena delimitarlos y señalizarlos."],["Especies","Protege 33 especies vegetales nativas listadas en el Anexo I."],["Convenios","Autoriza convenios de cooperación con instituciones."],["Plan de manejo","Manda designar un equipo multidisciplinario para elaborarlo."],["Espacio público","Intima a retirar animales, alambrados y construcciones realizados en el espacio público."]].map(a=>`<div class="art"><b>${a[0]}.</b> ${a[1]}</div>`).join("")}
   <p><a class="btn" href="visor.html?d=ordenanza-92-2021-y-decreto-2683">Leer la ordenanza</a></p>
   <h3>Ordenanza 2619/23 · 27 de julio de 2023</h3><p>Reserva Urbana Natural y Consejo de Administración.</p>
-  ${[["Declaración","Declara la Reserva Urbana Natural sobre 15,47 ha de propiedad municipal, con categoría de manejo equiparable al Paisaje Protegido."],["Consejo","Crea un Consejo de Administración de nueve integrantes: tres del Ejecutivo, tres del Concejo y tres de organizaciones vecinales."],["Plan","Le encarga un plan de manejo participativo, consensuado con la comunidad de influencia (art. 4º)."],["Recursos","Establece un plan de acción anual con presupuesto y personal."]].map(a=>`<div class="art"><b>${a[0]}.</b> ${a[1]}</div>`).join("")}
+  ${[["Declaración","Declara la Reserva Urbana Natural sobre 15,47 ha de propiedad municipal, con categoría de manejo equiparable al Paisaje Protegido."],["Consejo","Crea un Consejo de Administración de nueve integrantes: tres del Ejecutivo, tres del Concejo y tres de organizaciones vecinales."],["Plan","Le encarga un plan de manejo participativo, consensuado con la comunidad de influencia (art. 4º)."]].map(a=>`<div class="art"><b>${a[0]}.</b> ${a[1]}</div>`).join("")}
   <p><a class="btn" href="visor.html?d=ordenanza-2619-2023">Leer la ordenanza</a> <a class="btn s" href="visor.html?d=2024-reglamento-interno-consejo">Reglamento del Consejo</a></p>
   <h3>Decretos reglamentarios de 2024</h3><p>El plan cita los Decretos 1121/2024 y 1957/2024; el Reglamento Interno cita el 2452/2024. La numeración está pendiente de verificación en el Digesto.</p>`]
 };
